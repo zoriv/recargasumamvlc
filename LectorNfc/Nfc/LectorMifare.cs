@@ -33,10 +33,14 @@ public static class LectorMifare
         texto.AppendLine("Claves en uso: " + claves.Count);
         texto.AppendLine();
 
+        var valores = new List<ValorDetectado>();
+
         LeerDatosNfcA(tag, texto);
-        LeerMifareClassic(tag, texto, claves, out int abiertos, out int total);
+        LeerMifareClassic(tag, texto, claves, valores, out int abiertos, out int total);
         LeerMifareUltralight(tag, texto);
         LeerNdef(tag, texto);
+
+        string viajes = ResumirValores(valores, texto);
 
         var resumen = new StringBuilder();
         resumen.AppendLine("UID: " + uid);
@@ -45,6 +49,10 @@ public static class LectorMifare
         {
             resumen.AppendLine("Sectores abiertos: " + abiertos + " de " + total);
         }
+        if (!string.IsNullOrEmpty(viajes))
+        {
+            resumen.AppendLine(viajes);
+        }
         resumen.Append("Claves probadas: " + claves.Count);
 
         return new ResultadoLectura
@@ -52,7 +60,109 @@ public static class LectorMifare
             Tipo = tipo,
             Resumen = resumen.ToString(),
             Informe = texto.ToString(),
+            Viajes = viajes,
         };
+    }
+
+    // Representa un contador o saldo detectado en un bloque de valor MIFARE.
+    // Es informacion interpretada SOLO de lectura; no se escribe nada.
+    private sealed class ValorDetectado
+    {
+        public int Bloque { get; set; }
+        public long Valor { get; set; }
+        public bool IntegridadValida { get; set; }
+    }
+
+    // Construye un texto corto con los contadores/saldos detectados y anade al
+    // informe una seccion que verifica la integridad de cada bloque de valor.
+    private static string ResumirValores(List<ValorDetectado> valores, StringBuilder texto)
+    {
+        if (valores.Count == 0)
+        {
+            return string.Empty;
+        }
+
+        texto.AppendLine("=== CONTADORES / SALDO (SOLO LECTURA) ===");
+        texto.AppendLine("Bloques con formato de valor MIFARE detectados.");
+        texto.AppendLine("La integridad se calcula para VERIFICAR el dato, no para modificarlo.");
+        foreach (var v in valores)
+        {
+            string estado = v.IntegridadValida ? "integridad correcta" : "INTEGRIDAD INVALIDA";
+            texto.AppendLine("  Bloque " + v.Bloque + ": valor = " + v.Valor + " (" + estado + ")");
+        }
+        texto.AppendLine();
+
+        // Para el resumen se muestran los valores cuya integridad es correcta.
+        var validos = new List<long>();
+        foreach (var v in valores)
+        {
+            if (v.IntegridadValida)
+            {
+                validos.Add(v.Valor);
+            }
+        }
+
+        if (validos.Count == 0)
+        {
+            return "Valores detectados: ninguno con integridad valida.";
+        }
+
+        var sb = new StringBuilder("Contadores detectados: ");
+        for (int i = 0; i < validos.Count; i++)
+        {
+            if (i > 0)
+            {
+                sb.Append(", ");
+            }
+            sb.Append(validos[i]);
+        }
+        return sb.ToString();
+    }
+
+    // Interpreta un bloque de 16 bytes como bloque de valor MIFARE estandar y
+    // verifica su integridad. Formato: valor (4), valor invertido (4),
+    // valor (4), dir, ~dir, dir, ~dir. Devuelve null si no encaja.
+    private static ValorDetectado? InterpretarBloqueValor(int numeroBloque, byte[]? datos)
+    {
+        if (datos == null || datos.Length != 16)
+        {
+            return null;
+        }
+
+        long valor = LeerEntero(datos, 0);
+        long valorInvertido = LeerEntero(datos, 4);
+        long valorRepetido = LeerEntero(datos, 8);
+
+        // La estructura solo tiene sentido si el valor aparece dos veces y una
+        // tercera vez con todos los bits invertidos.
+        bool pareceValor = valor == valorRepetido
+            && (uint)valor == ~(uint)valorInvertido;
+        if (!pareceValor)
+        {
+            return null;
+        }
+
+        // Verificacion de las direcciones: dir, ~dir, dir, ~dir.
+        byte dir = datos[12];
+        bool direccionesOk = datos[14] == dir
+            && datos[13] == (byte)~dir
+            && datos[15] == (byte)~dir;
+
+        return new ValorDetectado
+        {
+            Bloque = numeroBloque,
+            Valor = valor,
+            IntegridadValida = direccionesOk,
+        };
+    }
+
+    // Lee un entero de 32 bits en orden little-endian a partir de una posicion.
+    private static long LeerEntero(byte[] datos, int inicio)
+    {
+        return (datos[inicio])
+            | ((long)datos[inicio + 1] << 8)
+            | ((long)datos[inicio + 2] << 16)
+            | ((long)datos[inicio + 3] << 24);
     }
 
     // Determina un nombre legible del tipo de tarjeta sin conectarse a ella.
@@ -106,7 +216,7 @@ public static class LectorMifare
 
     // Lee el contenido de una tarjeta MIFARE Classic probando todas las claves
     // disponibles tanto con la clave A como con la clave B.
-    private static void LeerMifareClassic(Tag tag, StringBuilder texto, IReadOnlyList<byte[]> claves, out int abiertos, out int total)
+    private static void LeerMifareClassic(Tag tag, StringBuilder texto, IReadOnlyList<byte[]> claves, List<ValorDetectado> valores, out int abiertos, out int total)
     {
         abiertos = 0;
         total = 0;
@@ -153,6 +263,14 @@ public static class LectorMifare
                     {
                         byte[]? datos = mifare.ReadBlock(numeroBloque);
                         texto.AppendLine("  Bloque " + numeroBloque + ": " + Utilidades.BytesAHex(datos));
+
+                        // Si el bloque tiene formato de valor MIFARE, se interpreta
+                        // y se verifica su integridad (solo lectura).
+                        var valor = InterpretarBloqueValor(numeroBloque, datos);
+                        if (valor != null)
+                        {
+                            valores.Add(valor);
+                        }
                     }
                     catch (Exception)
                     {

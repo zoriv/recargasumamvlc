@@ -364,7 +364,12 @@ public class MainActivity : Activity, NfcAdapter.IReaderCallback
             if (_txtResumen != null) _txtResumen.Text = lectura.Resumen;
             if (_txtResultado != null) _txtResultado.Text = lectura.Informe;
             if (_txtStatTipo != null) _txtStatTipo.Text = lectura.Tipo;
-            if (_txtEstado != null) _txtEstado.Text = "Tarjeta leida. Acerca otra cuando quieras.";
+            if (_txtEstado != null)
+            {
+                _txtEstado.Text = string.IsNullOrEmpty(lectura.Viajes)
+                    ? "Tarjeta leida. Acerca otra cuando quieras."
+                    : "Tarjeta leida. " + lectura.Viajes;
+            }
             SeleccionarSeccion(1);
         });
     }
