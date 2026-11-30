@@ -1,18 +1,26 @@
 <resources>
     <string name="app_name">Lector NFC</string>
-    <string name="titulo">Lector NFC y MIFARE</string>
-    <string name="subtitulo">Lee tarjetas sin contacto y muestra su contenido</string>
+    <string name="titulo">Lector NFC</string>
+    <string name="subtitulo">Lee tus tarjetas sin contacto</string>
 
-    <string name="tab_leer">Leer</string>
-    <string name="tab_volcado">Volcado</string>
-    <string name="tab_claves">Claves</string>
+    <string name="nav_inicio">Inicio</string>
+    <string name="nav_volcado">Volcado</string>
+    <string name="nav_claves">Claves</string>
+
+    <string name="hero_titulo">Acerca tu tarjeta</string>
+    <string name="hero_subtitulo">Mantenla pegada a la parte trasera del telefono para leerla</string>
 
     <string name="estado_inicial">Listo para leer</string>
-    <string name="leer_prompt">Acerca una tarjeta a la parte trasera del telefono</string>
-    <string name="resumen_vacio">Aqui aparecera un resumen de la ultima tarjeta leida.</string>
+    <string name="stat_tipo">Ultima tarjeta</string>
+    <string name="stat_claves">Claves activas</string>
+    <string name="valor_vacio">--</string>
+
+    <string name="seccion_resumen">Resumen de la ultima lectura</string>
+    <string name="resumen_vacio">Todavia no has leido ninguna tarjeta.</string>
+    <string name="btn_ver_volcado">Ver volcado completo</string>
 
     <string name="seccion_resultado">Volcado completo</string>
-    <string name="resultado_vacio">Todavia no has leido ninguna tarjeta.</string>
+    <string name="resultado_vacio">Aqui aparecera el contenido de la tarjeta.</string>
     <string name="btn_copiar">Copiar</string>
     <string name="btn_compartir">Compartir</string>
     <string name="btn_guardar">Guardar</string>

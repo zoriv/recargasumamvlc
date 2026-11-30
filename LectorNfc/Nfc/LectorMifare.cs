@@ -49,6 +49,7 @@ public static class LectorMifare
 
         return new ResultadoLectura
         {
+            Tipo = tipo,
             Resumen = resumen.ToString(),
             Informe = texto.ToString(),
         };

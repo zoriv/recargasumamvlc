@@ -11,27 +11,37 @@ using LectorNfc.Nfc;
 
 namespace LectorNfc;
 
-// Actividad principal. Gestiona la interfaz con pestanas y conecta los botones
-// con la logica de lectura, escritura y gestion de claves.
+// Actividad principal. Gestiona la interfaz (inicio, volcado y claves) con una
+// barra de navegacion inferior, y conecta los botones con la logica de
+// lectura, escritura y gestion de claves.
 [Activity(Label = "@string/app_name", MainLauncher = true, Theme = "@style/AppTheme")]
 public class MainActivity : Activity, NfcAdapter.IReaderCallback
 {
+    private static readonly Color ColorActivo = Color.ParseColor("#1565C0");
+    private static readonly Color ColorInactivo = Color.ParseColor("#90A4AE");
+
     private NfcAdapter? _adaptadorNfc;
 
     private TextView? _txtEstado;
     private TextView? _txtResumen;
     private TextView? _txtResultado;
+    private TextView? _txtStatTipo;
+    private TextView? _txtStatClaves;
     private TextView? _txtClavesInfo;
     private TextView? _txtListaClaves;
     private EditText? _editDatos;
     private EditText? _editClave;
 
-    private TextView? _tabLeer;
-    private TextView? _tabVolcado;
-    private TextView? _tabClaves;
-    private Android.Views.View? _panelLeer;
+    private Android.Views.View? _panelInicio;
     private Android.Views.View? _panelVolcado;
     private Android.Views.View? _panelClaves;
+
+    private ImageView? _iconInicio;
+    private ImageView? _iconVolcado;
+    private ImageView? _iconClaves;
+    private TextView? _labelInicio;
+    private TextView? _labelVolcado;
+    private TextView? _labelClaves;
 
     private bool _modoEscritura;
     private string _ultimoInforme = string.Empty;
@@ -45,25 +55,35 @@ public class MainActivity : Activity, NfcAdapter.IReaderCallback
         _txtEstado = FindViewById<TextView>(Resource.Id.txtEstado);
         _txtResumen = FindViewById<TextView>(Resource.Id.txtResumen);
         _txtResultado = FindViewById<TextView>(Resource.Id.txtResultado);
+        _txtStatTipo = FindViewById<TextView>(Resource.Id.txtStatTipo);
+        _txtStatClaves = FindViewById<TextView>(Resource.Id.txtStatClaves);
         _txtClavesInfo = FindViewById<TextView>(Resource.Id.txtClavesInfo);
         _txtListaClaves = FindViewById<TextView>(Resource.Id.txtListaClaves);
         _editDatos = FindViewById<EditText>(Resource.Id.editDatos);
         _editClave = FindViewById<EditText>(Resource.Id.editClave);
 
-        _tabLeer = FindViewById<TextView>(Resource.Id.tabLeer);
-        _tabVolcado = FindViewById<TextView>(Resource.Id.tabVolcado);
-        _tabClaves = FindViewById<TextView>(Resource.Id.tabClaves);
-        _panelLeer = FindViewById<Android.Views.View>(Resource.Id.panelLeer);
+        _panelInicio = FindViewById<Android.Views.View>(Resource.Id.panelInicio);
         _panelVolcado = FindViewById<Android.Views.View>(Resource.Id.panelVolcado);
         _panelClaves = FindViewById<Android.Views.View>(Resource.Id.panelClaves);
 
-        if (_tabLeer != null) _tabLeer.Click += (s, e) => SeleccionarPestana(0);
-        if (_tabVolcado != null) _tabVolcado.Click += (s, e) => SeleccionarPestana(1);
-        if (_tabClaves != null) _tabClaves.Click += (s, e) => SeleccionarPestana(2);
+        _iconInicio = FindViewById<ImageView>(Resource.Id.iconInicio);
+        _iconVolcado = FindViewById<ImageView>(Resource.Id.iconVolcado);
+        _iconClaves = FindViewById<ImageView>(Resource.Id.iconClaves);
+        _labelInicio = FindViewById<TextView>(Resource.Id.labelInicio);
+        _labelVolcado = FindViewById<TextView>(Resource.Id.labelVolcado);
+        _labelClaves = FindViewById<TextView>(Resource.Id.labelClaves);
+
+        var navInicio = FindViewById<Android.Views.View>(Resource.Id.navInicio);
+        var navVolcado = FindViewById<Android.Views.View>(Resource.Id.navVolcado);
+        var navClaves = FindViewById<Android.Views.View>(Resource.Id.navClaves);
+        if (navInicio != null) navInicio.Click += (s, e) => SeleccionarSeccion(0);
+        if (navVolcado != null) navVolcado.Click += (s, e) => SeleccionarSeccion(1);
+        if (navClaves != null) navClaves.Click += (s, e) => SeleccionarSeccion(2);
 
         var btnCopiar = FindViewById<Button>(Resource.Id.btnCopiar);
         var btnCompartir = FindViewById<Button>(Resource.Id.btnCompartir);
         var btnGuardar = FindViewById<Button>(Resource.Id.btnGuardar);
+        var btnVerVolcado = FindViewById<Button>(Resource.Id.btnVerVolcado);
         var btnAnadirClave = FindViewById<Button>(Resource.Id.btnAnadirClave);
         var btnBorrarClaves = FindViewById<Button>(Resource.Id.btnBorrarClaves);
         var switchEscritura = FindViewById<Switch>(Resource.Id.switchEscritura);
@@ -71,6 +91,7 @@ public class MainActivity : Activity, NfcAdapter.IReaderCallback
         if (btnCopiar != null) btnCopiar.Click += (s, e) => CopiarAlPortapapeles();
         if (btnCompartir != null) btnCompartir.Click += (s, e) => CompartirInforme();
         if (btnGuardar != null) btnGuardar.Click += (s, e) => GuardarInforme();
+        if (btnVerVolcado != null) btnVerVolcado.Click += (s, e) => SeleccionarSeccion(1);
         if (btnAnadirClave != null) btnAnadirClave.Click += (s, e) => AnadirClave();
         if (btnBorrarClaves != null) btnBorrarClaves.Click += (s, e) => BorrarClaves();
         if (switchEscritura != null) switchEscritura.CheckedChange += (s, e) =>
@@ -81,7 +102,7 @@ public class MainActivity : Activity, NfcAdapter.IReaderCallback
                 : "Modo lectura activado. Acerca una tarjeta.");
         };
 
-        SeleccionarPestana(0);
+        SeleccionarSeccion(0);
         CargarClaves();
 
         _adaptadorNfc = NfcAdapter.GetDefaultAdapter(this);
@@ -95,38 +116,25 @@ public class MainActivity : Activity, NfcAdapter.IReaderCallback
         }
     }
 
-    // Cambia la pestana visible y resalta la seleccionada.
-    private void SeleccionarPestana(int indice)
+    // Cambia la seccion visible y resalta el icono correspondiente.
+    private void SeleccionarSeccion(int indice)
     {
-        if (_panelLeer != null) _panelLeer.Visibility = indice == 0 ? Android.Views.ViewStates.Visible : Android.Views.ViewStates.Gone;
+        if (_panelInicio != null) _panelInicio.Visibility = indice == 0 ? Android.Views.ViewStates.Visible : Android.Views.ViewStates.Gone;
         if (_panelVolcado != null) _panelVolcado.Visibility = indice == 1 ? Android.Views.ViewStates.Visible : Android.Views.ViewStates.Gone;
         if (_panelClaves != null) _panelClaves.Visibility = indice == 2 ? Android.Views.ViewStates.Visible : Android.Views.ViewStates.Gone;
 
-        EstiloPestana(_tabLeer, indice == 0);
-        EstiloPestana(_tabVolcado, indice == 1);
-        EstiloPestana(_tabClaves, indice == 2);
+        EstiloNav(_iconInicio, _labelInicio, indice == 0);
+        EstiloNav(_iconVolcado, _labelVolcado, indice == 1);
+        EstiloNav(_iconClaves, _labelClaves, indice == 2);
     }
 
-    private static void EstiloPestana(TextView? pestana, bool seleccionada)
+    private static void EstiloNav(ImageView? icono, TextView? etiqueta, bool activo)
     {
-        if (pestana == null)
-        {
-            return;
-        }
-
-        if (seleccionada)
-        {
-            pestana.SetBackgroundResource(Resource.Drawable.tab_seleccionado);
-            pestana.SetTextColor(Color.White);
-        }
-        else
-        {
-            pestana.Background = null;
-            pestana.SetTextColor(Color.ParseColor("#607D8B"));
-        }
+        Color color = activo ? ColorActivo : ColorInactivo;
+        icono?.SetColorFilter(color);
+        etiqueta?.SetTextColor(color);
     }
 
-    // Ruta del archivo de claves del usuario, dentro de la carpeta privada de la app.
     private string RutaClaves()
     {
         var carpeta = GetExternalFilesDir(null)?.AbsolutePath ?? FilesDir!.AbsolutePath;
@@ -147,6 +155,11 @@ public class MainActivity : Activity, NfcAdapter.IReaderCallback
         }
 
         _claves = ClavesMifare.Combinar(adicionales);
+
+        if (_txtStatClaves != null)
+        {
+            _txtStatClaves.Text = _claves.Count.ToString();
+        }
 
         if (_txtClavesInfo != null)
         {
@@ -172,7 +185,6 @@ public class MainActivity : Activity, NfcAdapter.IReaderCallback
         }
     }
 
-    // Anade una clave escrita por el usuario al archivo claves.txt.
     private void AnadirClave()
     {
         string entrada = (_editClave?.Text ?? string.Empty).Trim().Replace(" ", "").Replace(":", "");
@@ -198,7 +210,6 @@ public class MainActivity : Activity, NfcAdapter.IReaderCallback
         }
     }
 
-    // Borra todas las claves propias del usuario (no afecta a las por defecto).
     private void BorrarClaves()
     {
         try
@@ -251,7 +262,6 @@ public class MainActivity : Activity, NfcAdapter.IReaderCallback
         _adaptadorNfc?.DisableReaderMode(this);
     }
 
-    // Se ejecuta en un hilo secundario cada vez que se detecta una tarjeta.
     public void OnTagDiscovered(Tag? tag)
     {
         if (tag == null)
@@ -275,7 +285,6 @@ public class MainActivity : Activity, NfcAdapter.IReaderCallback
         }
     }
 
-    // Copia el ultimo informe al portapapeles del telefono.
     private void CopiarAlPortapapeles()
     {
         if (string.IsNullOrEmpty(_ultimoInforme))
@@ -293,7 +302,6 @@ public class MainActivity : Activity, NfcAdapter.IReaderCallback
         }
     }
 
-    // Comparte el ultimo informe con otras aplicaciones.
     private void CompartirInforme()
     {
         if (string.IsNullOrEmpty(_ultimoInforme))
@@ -308,7 +316,6 @@ public class MainActivity : Activity, NfcAdapter.IReaderCallback
         StartActivity(Intent.CreateChooser(intencion, "Compartir lectura NFC"));
     }
 
-    // Guarda el ultimo informe en un archivo de texto dentro de la carpeta de la app.
     private void GuardarInforme()
     {
         if (string.IsNullOrEmpty(_ultimoInforme))
@@ -347,8 +354,8 @@ public class MainActivity : Activity, NfcAdapter.IReaderCallback
         });
     }
 
-    // Muestra el resultado de una lectura: resumen en la pestana Leer y el
-    // volcado completo en la pestana Volcado, a la que se cambia automaticamente.
+    // Muestra el resultado de una lectura: resumen e indicadores en el inicio y
+    // el volcado completo, cambiando a la seccion de volcado automaticamente.
     private void MostrarLectura(ResultadoLectura lectura)
     {
         _ultimoInforme = lectura.Informe;
@@ -356,12 +363,12 @@ public class MainActivity : Activity, NfcAdapter.IReaderCallback
         {
             if (_txtResumen != null) _txtResumen.Text = lectura.Resumen;
             if (_txtResultado != null) _txtResultado.Text = lectura.Informe;
+            if (_txtStatTipo != null) _txtStatTipo.Text = lectura.Tipo;
             if (_txtEstado != null) _txtEstado.Text = "Tarjeta leida. Acerca otra cuando quieras.";
-            SeleccionarPestana(1);
+            SeleccionarSeccion(1);
         });
     }
 
-    // Muestra un mensaje generico (por ejemplo, el resultado de una escritura).
     private void MostrarResultado(string titulo, string mensaje)
     {
         _ultimoInforme = titulo + "\n" + mensaje;
@@ -369,7 +376,7 @@ public class MainActivity : Activity, NfcAdapter.IReaderCallback
         {
             if (_txtResultado != null) _txtResultado.Text = _ultimoInforme;
             if (_txtEstado != null) _txtEstado.Text = "Operacion completada.";
-            SeleccionarPestana(1);
+            SeleccionarSeccion(1);
         });
     }
 }
