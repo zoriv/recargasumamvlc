@@ -1,201 +1,353 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/gris_fondo"
-    android:fillViewport="true">
+    android:orientation="vertical"
+    android:background="@color/gris_fondo">
 
+    <!-- Cabecera -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:background="@drawable/fondo_cabecera"
+        android:padding="20dp"
+        android:layout_margin="12dp">
 
-        <!-- Cabecera -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="@drawable/fondo_cabecera"
-            android:padding="20dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/titulo"
-                android:textColor="@color/blanco"
-                android:textSize="22sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/subtitulo"
-                android:textColor="#E3F2FD"
-                android:textSize="13sp"
-                android:paddingTop="4dp" />
-        </LinearLayout>
-
-        <!-- Estado -->
         <TextView
-            android:id="@+id/txtEstado"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/estado_inicial"
-            android:textColor="@color/azul_oscuro"
-            android:textSize="14sp"
-            android:gravity="center"
-            android:background="@drawable/fondo_estado"
-            android:padding="12dp"
-            android:layout_marginTop="16dp" />
+            android:text="@string/titulo"
+            android:textColor="@color/blanco"
+            android:textSize="22sp"
+            android:textStyle="bold" />
 
-        <!-- Seccion modo -->
-        <LinearLayout
-            android:layout_width="match_parent"
+        <TextView
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="@drawable/fondo_tarjeta"
-            android:padding="16dp"
-            android:layout_marginTop="16dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/seccion_modo"
-                android:textColor="@color/gris_texto"
-                android:textSize="15sp"
-                android:textStyle="bold"
-                android:paddingBottom="10dp" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <Button
-                    android:id="@+id/btnModoLectura"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginEnd="6dp"
-                    android:text="@string/modo_lectura"
-                    android:textColor="@color/blanco"
-                    android:backgroundTint="@color/azul_primario" />
-
-                <Button
-                    android:id="@+id/btnModoEscritura"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginStart="6dp"
-                    android:text="@string/modo_escritura"
-                    android:textColor="@color/blanco"
-                    android:backgroundTint="#90A4AE" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <!-- Seccion escritura -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="@drawable/fondo_tarjeta"
-            android:padding="16dp"
-            android:layout_marginTop="16dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/seccion_escritura"
-                android:textColor="@color/gris_texto"
-                android:textSize="15sp"
-                android:textStyle="bold"
-                android:paddingBottom="8dp" />
-
-            <EditText
-                android:id="@+id/editDatos"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="@string/pista_datos"
-                android:maxLength="16"
-                android:inputType="text" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/aviso"
-                android:textColor="@color/rojo"
-                android:textSize="12sp"
-                android:paddingTop="8dp" />
-        </LinearLayout>
-
-        <!-- Seccion resultado -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="@drawable/fondo_tarjeta"
-            android:padding="16dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="16dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/seccion_resultado"
-                android:textColor="@color/gris_texto"
-                android:textSize="15sp"
-                android:textStyle="bold"
-                android:paddingBottom="10dp" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:paddingBottom="10dp">
-
-                <Button
-                    android:id="@+id/btnCopiar"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginEnd="4dp"
-                    android:text="@string/btn_copiar"
-                    android:textColor="@color/blanco"
-                    android:backgroundTint="@color/verde" />
-
-                <Button
-                    android:id="@+id/btnCompartir"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginStart="4dp"
-                    android:layout_marginEnd="4dp"
-                    android:text="@string/btn_compartir"
-                    android:textColor="@color/blanco"
-                    android:backgroundTint="@color/verde" />
-
-                <Button
-                    android:id="@+id/btnGuardar"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginStart="4dp"
-                    android:text="@string/btn_guardar"
-                    android:textColor="@color/blanco"
-                    android:backgroundTint="@color/verde" />
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/txtResultado"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textColor="@color/negro_suave"
-                android:textSize="13sp"
-                android:fontFamily="monospace"
-                android:textIsSelectable="true"
-                android:text="" />
-        </LinearLayout>
-
+            android:text="@string/subtitulo"
+            android:textColor="#E3F2FD"
+            android:textSize="13sp"
+            android:paddingTop="4dp" />
     </LinearLayout>
-</ScrollView>
+
+    <!-- Barra de pestanas -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="@drawable/fondo_tarjeta"
+        android:padding="6dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp">
+
+        <TextView
+            android:id="@+id/tabLeer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/tab_leer"
+            android:gravity="center"
+            android:padding="12dp"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tabVolcado"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/tab_volcado"
+            android:gravity="center"
+            android:padding="12dp"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tabClaves"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/tab_claves"
+            android:gravity="center"
+            android:padding="12dp"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Estado -->
+    <TextView
+        android:id="@+id/txtEstado"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/estado_inicial"
+        android:textColor="@color/azul_oscuro"
+        android:textSize="13sp"
+        android:gravity="center"
+        android:background="@drawable/fondo_estado"
+        android:padding="10dp"
+        android:layout_margin="12dp" />
+
+    <!-- Contenido de las pestanas -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- Pestana Leer -->
+        <ScrollView
+            android:id="@+id/panelLeer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/fondo_tarjeta"
+                android:padding="20dp"
+                android:layout_marginBottom="12dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/leer_prompt"
+                    android:textColor="@color/gris_texto"
+                    android:textSize="16sp"
+                    android:gravity="center"
+                    android:paddingTop="24dp"
+                    android:paddingBottom="24dp" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#E0E0E0"
+                    android:layout_marginBottom="16dp" />
+
+                <TextView
+                    android:id="@+id/txtResumen"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/resumen_vacio"
+                    android:textColor="@color/negro_suave"
+                    android:textSize="14sp"
+                    android:fontFamily="monospace"
+                    android:background="@drawable/fondo_campo"
+                    android:padding="14dp"
+                    android:textIsSelectable="true" />
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- Pestana Volcado -->
+        <ScrollView
+            android:id="@+id/panelVolcado"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/fondo_tarjeta"
+                android:padding="16dp"
+                android:layout_marginBottom="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/seccion_resultado"
+                    android:textColor="@color/gris_texto"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:paddingBottom="10dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingBottom="12dp">
+
+                    <Button
+                        android:id="@+id/btnCopiar"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="4dp"
+                        android:text="@string/btn_copiar"
+                        android:textColor="@color/blanco"
+                        android:backgroundTint="@color/verde" />
+
+                    <Button
+                        android:id="@+id/btnCompartir"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="4dp"
+                        android:layout_marginEnd="4dp"
+                        android:text="@string/btn_compartir"
+                        android:textColor="@color/blanco"
+                        android:backgroundTint="@color/verde" />
+
+                    <Button
+                        android:id="@+id/btnGuardar"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="4dp"
+                        android:text="@string/btn_guardar"
+                        android:textColor="@color/blanco"
+                        android:backgroundTint="@color/verde" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/txtResultado"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/resultado_vacio"
+                    android:textColor="@color/negro_suave"
+                    android:textSize="13sp"
+                    android:fontFamily="monospace"
+                    android:background="@drawable/fondo_campo"
+                    android:padding="14dp"
+                    android:textIsSelectable="true" />
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- Pestana Claves -->
+        <ScrollView
+            android:id="@+id/panelClaves"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Gestor de claves -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/fondo_tarjeta"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/seccion_claves"
+                        android:textColor="@color/gris_texto"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:paddingBottom="10dp" />
+
+                    <TextView
+                        android:id="@+id/txtClavesInfo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/azul_oscuro"
+                        android:textSize="13sp"
+                        android:paddingBottom="8dp" />
+
+                    <EditText
+                        android:id="@+id/editClave"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/pista_clave"
+                        android:maxLength="12"
+                        android:inputType="textCapCharacters" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:paddingTop="8dp">
+
+                        <Button
+                            android:id="@+id/btnAnadirClave"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="4dp"
+                            android:text="@string/btn_anadir_clave"
+                            android:textColor="@color/blanco"
+                            android:backgroundTint="@color/azul_primario" />
+
+                        <Button
+                            android:id="@+id/btnBorrarClaves"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="4dp"
+                            android:text="@string/btn_borrar_claves"
+                            android:textColor="@color/blanco"
+                            android:backgroundTint="#90A4AE" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/txtListaClaves"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/negro_suave"
+                        android:textSize="13sp"
+                        android:fontFamily="monospace"
+                        android:background="@drawable/fondo_campo"
+                        android:padding="14dp"
+                        android:layout_marginTop="10dp"
+                        android:textIsSelectable="true" />
+                </LinearLayout>
+
+                <!-- Escritura en tarjeta en blanco -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/fondo_tarjeta"
+                    android:padding="16dp"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/seccion_escritura"
+                        android:textColor="@color/gris_texto"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:paddingBottom="8dp" />
+
+                    <Switch
+                        android:id="@+id/switchEscritura"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/modo_escritura_switch"
+                        android:paddingBottom="8dp" />
+
+                    <EditText
+                        android:id="@+id/editDatos"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/pista_datos"
+                        android:maxLength="16"
+                        android:inputType="text" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/aviso"
+                        android:textColor="@color/rojo"
+                        android:textSize="12sp"
+                        android:paddingTop="8dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+    </FrameLayout>
+</LinearLayout>

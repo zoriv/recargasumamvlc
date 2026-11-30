@@ -10,14 +10,18 @@ namespace LectorNfc.Nfc;
 // datos NFC-A, MIFARE Classic, MIFARE Ultralight y mensajes NDEF.
 public static class LectorMifare
 {
-    // Genera un informe de texto completo con todo lo que se puede leer de la tarjeta.
-    public static string LeerTarjeta(Tag tag, IReadOnlyList<byte[]> claves)
+    // Lee la tarjeta y devuelve un resumen corto y el informe completo.
+    public static ResultadoLectura LeerTarjeta(Tag tag, IReadOnlyList<byte[]> claves)
     {
         var texto = new StringBuilder();
 
         byte[] identificador = tag.GetId() ?? Array.Empty<byte>();
+        string uid = Utilidades.BytesAHex(identificador);
+        string tipo = DeterminarTipo(tag);
+
         texto.AppendLine("=== INFORMACION GENERAL ===");
-        texto.AppendLine("UID: " + Utilidades.BytesAHex(identificador));
+        texto.AppendLine("UID: " + uid);
+        texto.AppendLine("Tipo: " + tipo);
         texto.AppendLine("Longitud UID: " + identificador.Length + " bytes");
 
         string[] tecnologias = tag.GetTechList() ?? Array.Empty<string>();
@@ -30,11 +34,58 @@ public static class LectorMifare
         texto.AppendLine();
 
         LeerDatosNfcA(tag, texto);
-        LeerMifareClassic(tag, texto, claves);
+        LeerMifareClassic(tag, texto, claves, out int abiertos, out int total);
         LeerMifareUltralight(tag, texto);
         LeerNdef(tag, texto);
 
-        return texto.ToString();
+        var resumen = new StringBuilder();
+        resumen.AppendLine("UID: " + uid);
+        resumen.AppendLine("Tipo: " + tipo);
+        if (total > 0)
+        {
+            resumen.AppendLine("Sectores abiertos: " + abiertos + " de " + total);
+        }
+        resumen.Append("Claves probadas: " + claves.Count);
+
+        return new ResultadoLectura
+        {
+            Resumen = resumen.ToString(),
+            Informe = texto.ToString(),
+        };
+    }
+
+    // Determina un nombre legible del tipo de tarjeta sin conectarse a ella.
+    private static string DeterminarTipo(Tag tag)
+    {
+        var classic = MifareClassic.Get(tag);
+        if (classic != null)
+        {
+            string tamano = classic.Size switch
+            {
+                320 => "Mini",
+                1024 => "1K",
+                2048 => "2K",
+                4096 => "4K",
+                _ => classic.Size + " bytes",
+            };
+            return "MIFARE Classic " + tamano;
+        }
+
+        if (MifareUltralight.Get(tag) != null)
+        {
+            return "MIFARE Ultralight";
+        }
+        if (Ndef.Get(tag) != null)
+        {
+            return "NFC Forum (NDEF)";
+        }
+        if (NfcA.Get(tag) != null)
+        {
+            return "NFC-A";
+        }
+
+        string[] tecnologias = tag.GetTechList() ?? Array.Empty<string>();
+        return tecnologias.Length > 0 ? tecnologias[0] : "Desconocido";
     }
 
     // Muestra los datos de bajo nivel NFC-A (ATQA y SAK) si estan disponibles.
@@ -54,8 +105,11 @@ public static class LectorMifare
 
     // Lee el contenido de una tarjeta MIFARE Classic probando todas las claves
     // disponibles tanto con la clave A como con la clave B.
-    private static void LeerMifareClassic(Tag tag, StringBuilder texto, IReadOnlyList<byte[]> claves)
+    private static void LeerMifareClassic(Tag tag, StringBuilder texto, IReadOnlyList<byte[]> claves, out int abiertos, out int total)
     {
+        abiertos = 0;
+        total = 0;
+
         var mifare = MifareClassic.Get(tag);
         if (mifare == null)
         {
@@ -66,12 +120,11 @@ public static class LectorMifare
         try
         {
             mifare.Connect();
+            total = mifare.SectorCount;
             texto.AppendLine("Tamano: " + mifare.Size + " bytes");
             texto.AppendLine("Sectores: " + mifare.SectorCount);
             texto.AppendLine("Bloques: " + mifare.BlockCount);
             texto.AppendLine();
-
-            int sectoresAbiertos = 0;
 
             for (int sector = 0; sector < mifare.SectorCount; sector++)
             {
@@ -87,7 +140,7 @@ public static class LectorMifare
                     continue;
                 }
 
-                sectoresAbiertos++;
+                abiertos++;
                 texto.AppendLine("Sector " + sector + " (clave " + tipoClave + " " + Utilidades.BytesAHex(claveValida) + "):");
                 int primerBloque = mifare.SectorToBlock(sector);
                 int bloquesEnSector = mifare.GetBlockCountInSector(sector);
@@ -108,7 +161,7 @@ public static class LectorMifare
                 texto.AppendLine();
             }
 
-            texto.AppendLine("Sectores abiertos: " + sectoresAbiertos + " de " + mifare.SectorCount);
+            texto.AppendLine("Sectores abiertos: " + abiertos + " de " + total);
             texto.AppendLine();
         }
         catch (Exception ex)

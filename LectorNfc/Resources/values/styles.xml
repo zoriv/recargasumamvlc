@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema de la app: Material claro sin barra de titulo (usamos cabecera propia) -->
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">@color/azul_primario</item>
+        <item name="android:colorPrimaryDark">@color/azul_oscuro</item>
+        <item name="android:colorAccent">@color/azul_primario</item>
+        <item name="android:windowBackground">@color/gris_fondo</item>
+        <item name="android:statusBarColor">@color/azul_oscuro</item>
+    </style>
+</resources>
