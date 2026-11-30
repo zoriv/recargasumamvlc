@@ -1,0 +1,12 @@
+# Carpetas de compilacion de .NET / Android
+[Bb]in/
+[Oo]bj/
+*.user
+
+# Carpetas de Visual Studio
+.vs/
+
+# Archivos de empaquetado Android
+*.apk
+*.aab
+*.keystore
