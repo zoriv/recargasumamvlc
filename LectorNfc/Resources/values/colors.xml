@@ -1,11 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="azul_primario">#1565C0</color>
-    <color name="azul_oscuro">#0D47A1</color>
-    <color name="verde">#2E7D32</color>
-    <color name="rojo">#C62828</color>
-    <color name="gris_fondo">#F2F4F7</color>
-    <color name="gris_texto">#37474F</color>
+    <!-- Tema oscuro con acento verde -->
+    <color name="fondo">#0E141B</color>
+    <color name="barra">#121923</color>
+    <color name="tarjeta">#1B242E</color>
+    <color name="borde">#2A3845</color>
+    <color name="campo">#0C1218</color>
+
+    <color name="acento">#2CD9A5</color>
+    <color name="acento_oscuro">#1FB488</color>
+
+    <color name="texto">#F1F5F9</color>
+    <color name="texto_tenue">#93A1AE</color>
+    <color name="nav_inactivo">#7E8B99</color>
+
+    <color name="verde_terminal">#7FE39A</color>
+    <color name="rojo">#EF6B6B</color>
+
     <color name="blanco">#FFFFFF</color>
-    <color name="negro_suave">#1A1A1A</color>
+    <color name="negro">#000000</color>
+
+    <!-- Nombres antiguos conservados para compatibilidad -->
+    <color name="azul_primario">#2CD9A5</color>
+    <color name="azul_oscuro">#F1F5F9</color>
+    <color name="verde">#2CD9A5</color>
+    <color name="gris_fondo">#0E141B</color>
+    <color name="gris_texto">#F1F5F9</color>
+    <color name="negro_suave">#F1F5F9</color>
 </resources>

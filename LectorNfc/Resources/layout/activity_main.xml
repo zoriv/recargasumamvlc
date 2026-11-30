@@ -3,33 +3,49 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/gris_fondo">
+    android:background="@color/fondo">
 
-    <!-- Cabecera -->
+    <!-- Cabecera dinamica: flecha atras + titulo + engranaje -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingStart="20dp"
-        android:paddingEnd="20dp"
-        android:paddingTop="18dp"
-        android:paddingBottom="14dp"
-        android:background="@color/blanco">
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="16dp"
+        android:background="@color/barra">
+
+        <ImageView
+            android:id="@+id/btnAtras"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:src="@drawable/ic_atras"
+            android:layout_marginEnd="12dp"
+            android:visibility="gone"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="@string/nav_inicio" />
 
         <TextView
-            android:layout_width="wrap_content"
+            android:id="@+id/txtTitulo"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:text="@string/titulo"
-            android:textColor="@color/azul_oscuro"
-            android:textSize="24sp"
+            android:textColor="@color/texto"
+            android:textSize="22sp"
             android:textStyle="bold" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/subtitulo"
-            android:textColor="#78909C"
-            android:textSize="13sp" />
+        <ImageView
+            android:id="@+id/btnAjustes"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/ic_ajustes"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="@string/nav_claves" />
     </LinearLayout>
 
     <!-- Contenido -->
@@ -69,7 +85,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/hero_titulo"
-                        android:textColor="@color/blanco"
+                        android:textColor="@color/texto"
                         android:textSize="20sp"
                         android:textStyle="bold"
                         android:paddingTop="12dp" />
@@ -78,7 +94,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/hero_subtitulo"
-                        android:textColor="#E3F2FD"
+                        android:textColor="@color/texto_tenue"
                         android:textSize="13sp"
                         android:gravity="center"
                         android:paddingTop="4dp" />
@@ -90,11 +106,11 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/estado_inicial"
-                    android:textColor="@color/azul_oscuro"
+                    android:textColor="@color/texto"
                     android:textSize="13sp"
                     android:gravity="center"
                     android:background="@drawable/fondo_estado"
-                    android:padding="10dp"
+                    android:padding="12dp"
                     android:layout_marginTop="14dp" />
 
                 <!-- Indicadores -->
@@ -114,20 +130,20 @@
                         android:layout_marginEnd="7dp">
 
                         <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/stat_tipo"
-                            android:textColor="#90A4AE"
-                            android:textSize="12sp" />
-
-                        <TextView
                             android:id="@+id/txtStatTipo"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/valor_vacio"
-                            android:textColor="@color/azul_oscuro"
-                            android:textSize="16sp"
-                            android:textStyle="bold"
+                            android:textColor="@color/acento"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/stat_tipo"
+                            android:textColor="@color/texto_tenue"
+                            android:textSize="12sp"
                             android:paddingTop="4dp" />
                     </LinearLayout>
 
@@ -141,20 +157,20 @@
                         android:layout_marginStart="7dp">
 
                         <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/stat_claves"
-                            android:textColor="#90A4AE"
-                            android:textSize="12sp" />
-
-                        <TextView
                             android:id="@+id/txtStatClaves"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/valor_vacio"
-                            android:textColor="@color/verde"
-                            android:textSize="16sp"
-                            android:textStyle="bold"
+                            android:textColor="@color/texto"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/stat_claves"
+                            android:textColor="@color/texto_tenue"
+                            android:textSize="12sp"
                             android:paddingTop="4dp" />
                     </LinearLayout>
                 </LinearLayout>
@@ -172,7 +188,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/seccion_resumen"
-                        android:textColor="@color/gris_texto"
+                        android:textColor="@color/texto"
                         android:textSize="15sp"
                         android:textStyle="bold"
                         android:paddingBottom="10dp" />
@@ -182,11 +198,9 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/resumen_vacio"
-                        android:textColor="@color/negro_suave"
+                        android:textColor="@color/texto"
                         android:textSize="14sp"
-                        android:fontFamily="monospace"
-                        android:background="@drawable/fondo_campo"
-                        android:padding="14dp"
+                        android:lineSpacingExtra="4dp"
                         android:textIsSelectable="true" />
 
                     <Button
@@ -195,8 +209,9 @@
                         android:layout_height="wrap_content"
                         android:text="@string/btn_ver_volcado"
                         android:textColor="@color/blanco"
-                        android:backgroundTint="@color/azul_primario"
-                        android:layout_marginTop="12dp" />
+                        android:textAllCaps="false"
+                        android:background="@drawable/boton_verde"
+                        android:layout_marginTop="14dp" />
                 </LinearLayout>
             </LinearLayout>
         </ScrollView>
@@ -212,18 +227,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:background="@drawable/fondo_tarjeta"
-                android:padding="16dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/seccion_resultado"
-                    android:textColor="@color/gris_texto"
-                    android:textSize="15sp"
-                    android:textStyle="bold"
-                    android:paddingBottom="10dp" />
+                android:orientation="vertical">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -238,8 +242,9 @@
                         android:layout_weight="1"
                         android:layout_marginEnd="4dp"
                         android:text="@string/btn_copiar"
-                        android:textColor="@color/blanco"
-                        android:backgroundTint="@color/verde" />
+                        android:textColor="@color/texto"
+                        android:textAllCaps="false"
+                        android:background="@drawable/boton_contorno" />
 
                     <Button
                         android:id="@+id/btnCompartir"
@@ -249,8 +254,9 @@
                         android:layout_marginStart="4dp"
                         android:layout_marginEnd="4dp"
                         android:text="@string/btn_compartir"
-                        android:textColor="@color/blanco"
-                        android:backgroundTint="@color/verde" />
+                        android:textColor="@color/texto"
+                        android:textAllCaps="false"
+                        android:background="@drawable/boton_contorno" />
 
                     <Button
                         android:id="@+id/btnGuardar"
@@ -259,8 +265,9 @@
                         android:layout_weight="1"
                         android:layout_marginStart="4dp"
                         android:text="@string/btn_guardar"
-                        android:textColor="@color/blanco"
-                        android:backgroundTint="@color/verde" />
+                        android:textColor="@color/texto"
+                        android:textAllCaps="false"
+                        android:background="@drawable/boton_contorno" />
                 </LinearLayout>
 
                 <TextView
@@ -268,7 +275,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/resultado_vacio"
-                    android:textColor="@color/negro_suave"
+                    android:textColor="@color/verde_terminal"
                     android:textSize="13sp"
                     android:fontFamily="monospace"
                     android:background="@drawable/fondo_campo"
@@ -298,27 +305,19 @@
                     android:padding="16dp">
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/seccion_claves"
-                        android:textColor="@color/gris_texto"
-                        android:textSize="15sp"
-                        android:textStyle="bold"
-                        android:paddingBottom="10dp" />
-
-                    <TextView
                         android:id="@+id/txtClavesInfo"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/azul_oscuro"
+                        android:textColor="@color/texto"
                         android:textSize="13sp"
-                        android:paddingBottom="8dp" />
+                        android:paddingBottom="10dp" />
 
                     <EditText
                         android:id="@+id/editClave"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:hint="@string/pista_clave"
+                        android:textColor="@color/texto"
                         android:maxLength="12"
                         android:inputType="textCapCharacters" />
 
@@ -326,7 +325,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
-                        android:paddingTop="8dp">
+                        android:paddingTop="10dp">
 
                         <Button
                             android:id="@+id/btnAnadirClave"
@@ -336,7 +335,8 @@
                             android:layout_marginEnd="4dp"
                             android:text="@string/btn_anadir_clave"
                             android:textColor="@color/blanco"
-                            android:backgroundTint="@color/azul_primario" />
+                            android:textAllCaps="false"
+                            android:background="@drawable/boton_verde" />
 
                         <Button
                             android:id="@+id/btnBorrarClaves"
@@ -345,20 +345,21 @@
                             android:layout_weight="1"
                             android:layout_marginStart="4dp"
                             android:text="@string/btn_borrar_claves"
-                            android:textColor="@color/blanco"
-                            android:backgroundTint="#90A4AE" />
+                            android:textColor="@color/rojo"
+                            android:textAllCaps="false"
+                            android:background="@drawable/boton_contorno" />
                     </LinearLayout>
 
                     <TextView
                         android:id="@+id/txtListaClaves"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/negro_suave"
+                        android:textColor="@color/texto"
                         android:textSize="13sp"
                         android:fontFamily="monospace"
                         android:background="@drawable/fondo_campo"
                         android:padding="14dp"
-                        android:layout_marginTop="10dp"
+                        android:layout_marginTop="12dp"
                         android:textIsSelectable="true" />
                 </LinearLayout>
 
@@ -374,7 +375,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/seccion_escritura"
-                        android:textColor="@color/gris_texto"
+                        android:textColor="@color/texto"
                         android:textSize="15sp"
                         android:textStyle="bold"
                         android:paddingBottom="8dp" />
@@ -384,6 +385,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/modo_escritura_switch"
+                        android:textColor="@color/texto"
                         android:paddingBottom="8dp" />
 
                     <EditText
@@ -391,6 +393,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:hint="@string/pista_datos"
+                        android:textColor="@color/texto"
                         android:maxLength="16"
                         android:inputType="text" />
 

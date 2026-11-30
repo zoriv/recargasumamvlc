@@ -17,11 +17,14 @@ namespace LectorNfc;
 [Activity(Label = "@string/app_name", MainLauncher = true, Theme = "@style/AppTheme")]
 public class MainActivity : Activity, NfcAdapter.IReaderCallback
 {
-    private static readonly Color ColorActivo = Color.ParseColor("#1565C0");
-    private static readonly Color ColorInactivo = Color.ParseColor("#90A4AE");
+    private static readonly Color ColorActivo = Color.ParseColor("#2CD9A5");
+    private static readonly Color ColorInactivo = Color.ParseColor("#7E8B99");
 
     private NfcAdapter? _adaptadorNfc;
 
+    private TextView? _txtTitulo;
+    private ImageView? _btnAtras;
+    private ImageView? _btnAjustes;
     private TextView? _txtEstado;
     private TextView? _txtResumen;
     private TextView? _txtResultado;
@@ -51,6 +54,12 @@ public class MainActivity : Activity, NfcAdapter.IReaderCallback
     {
         base.OnCreate(savedInstanceState);
         SetContentView(Resource.Layout.activity_main);
+
+        _txtTitulo = FindViewById<TextView>(Resource.Id.txtTitulo);
+        _btnAtras = FindViewById<ImageView>(Resource.Id.btnAtras);
+        _btnAjustes = FindViewById<ImageView>(Resource.Id.btnAjustes);
+        if (_btnAtras != null) _btnAtras.Click += (s, e) => SeleccionarSeccion(0);
+        if (_btnAjustes != null) _btnAjustes.Click += (s, e) => SeleccionarSeccion(2);
 
         _txtEstado = FindViewById<TextView>(Resource.Id.txtEstado);
         _txtResumen = FindViewById<TextView>(Resource.Id.txtResumen);
@@ -122,6 +131,26 @@ public class MainActivity : Activity, NfcAdapter.IReaderCallback
         if (_panelInicio != null) _panelInicio.Visibility = indice == 0 ? Android.Views.ViewStates.Visible : Android.Views.ViewStates.Gone;
         if (_panelVolcado != null) _panelVolcado.Visibility = indice == 1 ? Android.Views.ViewStates.Visible : Android.Views.ViewStates.Gone;
         if (_panelClaves != null) _panelClaves.Visibility = indice == 2 ? Android.Views.ViewStates.Visible : Android.Views.ViewStates.Gone;
+
+        // Cabecera: titulo segun la seccion, flecha atras fuera del inicio y
+        // engranaje solo en el inicio.
+        if (_txtTitulo != null)
+        {
+            _txtTitulo.Text = indice switch
+            {
+                1 => GetString(Resource.String.nav_volcado),
+                2 => GetString(Resource.String.nav_claves),
+                _ => GetString(Resource.String.titulo),
+            };
+        }
+        if (_btnAtras != null)
+        {
+            _btnAtras.Visibility = indice == 0 ? Android.Views.ViewStates.Gone : Android.Views.ViewStates.Visible;
+        }
+        if (_btnAjustes != null)
+        {
+            _btnAjustes.Visibility = indice == 0 ? Android.Views.ViewStates.Visible : Android.Views.ViewStates.Gone;
+        }
 
         EstiloNav(_iconInicio, _labelInicio, indice == 0);
         EstiloNav(_iconVolcado, _labelVolcado, indice == 1);
