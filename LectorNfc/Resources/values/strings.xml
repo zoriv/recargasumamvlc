@@ -1,9 +1,16 @@
 <resources>
     <string name="app_name">Lector NFC</string>
-    <string name="titulo">Lector NFC y MIFARE Classic</string>
-    <string name="estado_inicial">Acerca una tarjeta a la parte trasera del telefono.</string>
-    <string name="modo_lectura">Modo lectura</string>
-    <string name="modo_escritura">Escribir en tarjeta en blanco</string>
+    <string name="titulo">Lector NFC y MIFARE</string>
+    <string name="subtitulo">Lee tarjetas sin contacto y muestra todo su contenido</string>
+    <string name="estado_inicial">Acerca una tarjeta a la parte trasera del telefono</string>
+    <string name="seccion_modo">Modo de trabajo</string>
+    <string name="modo_lectura">Lectura</string>
+    <string name="modo_escritura">Escritura</string>
+    <string name="seccion_escritura">Escritura en tarjeta en blanco</string>
     <string name="pista_datos">Texto a escribir (maximo 16 caracteres)</string>
-    <string name="aviso">Aviso: la escritura solo funciona en tarjetas en blanco con las claves por defecto. Nunca modifica el bloque 0 ni los bloques de claves.</string>
+    <string name="aviso">La escritura solo funciona en tarjetas en blanco con las claves por defecto. Nunca se modifica el bloque 0 ni los bloques de claves.</string>
+    <string name="seccion_resultado">Resultado</string>
+    <string name="btn_copiar">Copiar</string>
+    <string name="btn_compartir">Compartir</string>
+    <string name="btn_guardar">Guardar</string>
 </resources>

@@ -2,74 +2,200 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="16dp">
+    android:background="@color/gris_fondo"
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:padding="16dp">
 
-        <TextView
-            android:id="@+id/txtTitulo"
+        <!-- Cabecera -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/titulo"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:paddingBottom="8dp" />
+            android:orientation="vertical"
+            android:background="@drawable/fondo_cabecera"
+            android:padding="20dp">
 
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/titulo"
+                android:textColor="@color/blanco"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/subtitulo"
+                android:textColor="#E3F2FD"
+                android:textSize="13sp"
+                android:paddingTop="4dp" />
+        </LinearLayout>
+
+        <!-- Estado -->
         <TextView
             android:id="@+id/txtEstado"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/estado_inicial"
-            android:textSize="15sp"
-            android:paddingBottom="12dp" />
+            android:textColor="@color/azul_oscuro"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:background="@drawable/fondo_estado"
+            android:padding="12dp"
+            android:layout_marginTop="16dp" />
 
-        <Button
-            android:id="@+id/btnModoLectura"
+        <!-- Seccion modo -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/modo_lectura" />
+            android:orientation="vertical"
+            android:background="@drawable/fondo_tarjeta"
+            android:padding="16dp"
+            android:layout_marginTop="16dp">
 
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="#CCCCCC"
-            android:layout_marginTop="12dp"
-            android:layout_marginBottom="12dp" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/seccion_modo"
+                android:textColor="@color/gris_texto"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:paddingBottom="10dp" />
 
-        <EditText
-            android:id="@+id/editDatos"
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnModoLectura"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    android:text="@string/modo_lectura"
+                    android:textColor="@color/blanco"
+                    android:backgroundTint="@color/azul_primario" />
+
+                <Button
+                    android:id="@+id/btnModoEscritura"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:text="@string/modo_escritura"
+                    android:textColor="@color/blanco"
+                    android:backgroundTint="#90A4AE" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Seccion escritura -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="@string/pista_datos"
-            android:maxLength="16"
-            android:inputType="text" />
+            android:orientation="vertical"
+            android:background="@drawable/fondo_tarjeta"
+            android:padding="16dp"
+            android:layout_marginTop="16dp">
 
-        <Button
-            android:id="@+id/btnModoEscritura"
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/seccion_escritura"
+                android:textColor="@color/gris_texto"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:paddingBottom="8dp" />
+
+            <EditText
+                android:id="@+id/editDatos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/pista_datos"
+                android:maxLength="16"
+                android:inputType="text" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/aviso"
+                android:textColor="@color/rojo"
+                android:textSize="12sp"
+                android:paddingTop="8dp" />
+        </LinearLayout>
+
+        <!-- Seccion resultado -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/modo_escritura" />
+            android:orientation="vertical"
+            android:background="@drawable/fondo_tarjeta"
+            android:padding="16dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="16dp">
 
-        <TextView
-            android:id="@+id/txtAviso"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/aviso"
-            android:textSize="12sp"
-            android:textColor="#B00020"
-            android:paddingTop="8dp"
-            android:paddingBottom="12dp" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/seccion_resultado"
+                android:textColor="@color/gris_texto"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:paddingBottom="10dp" />
 
-        <TextView
-            android:id="@+id/txtResultado"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textSize="13sp"
-            android:fontFamily="monospace"
-            android:textIsSelectable="true" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingBottom="10dp">
+
+                <Button
+                    android:id="@+id/btnCopiar"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    android:text="@string/btn_copiar"
+                    android:textColor="@color/blanco"
+                    android:backgroundTint="@color/verde" />
+
+                <Button
+                    android:id="@+id/btnCompartir"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginEnd="4dp"
+                    android:text="@string/btn_compartir"
+                    android:textColor="@color/blanco"
+                    android:backgroundTint="@color/verde" />
+
+                <Button
+                    android:id="@+id/btnGuardar"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    android:text="@string/btn_guardar"
+                    android:textColor="@color/blanco"
+                    android:backgroundTint="@color/verde" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/txtResultado"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/negro_suave"
+                android:textSize="13sp"
+                android:fontFamily="monospace"
+                android:textIsSelectable="true"
+                android:text="" />
+        </LinearLayout>
 
     </LinearLayout>
 </ScrollView>
