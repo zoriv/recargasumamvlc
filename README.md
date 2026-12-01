@@ -1,3 +1,45 @@
+<div align="center">
+
+<img src="./Fotos/portada.png" width="100%" alt="Zoriv">
+
+# Guía SUMA
+
+Metrovalencia · Zona AB · Android
+
+![Android](https://img.shields.io/badge/Android-111111?style=flat-square&logo=android&logoColor=white)
+![Estado](https://img.shields.io/badge/En_desarrollo-111111?style=flat-square)
+![Zona](https://img.shields.io/badge/Zona_AB-111111?style=flat-square)
+
+<img src="./Fotos/linea.gif" width="100%">
+
+[Interfaz](#interfaz) · [Tutorial](#tutorial) · [Anexo](#anexo)
+
+</div>
+
+---
+
+## Interfaz
+
+<div align="center">
+
+<sub>ZORIV / ANDROID</sub>
+
+### Coming soon
+
+<img src="./Fotos/interfaz.webp" width="320" alt="Interfaz de Zoriv">
+
+<sub>Aplicación actualmente en desarrollo.</sub>
+
+</div>
+
+---
+
+## Tutorial
+
+<details>
+<summary><b>Tutorial Visual</b></summary>
+
+<!-- Documentación autorizada -->
 # guia_suma
 Renovar viajes suma metro valencia zona AB - Versión Android
 
@@ -116,3 +158,27 @@ Puedes usar otros archivos bajo tu propio riesgo <br>
 <p align="center">
   <img width="448" height="525" alt="image" src="https://github.com/user-attachments/assets/eb43a2b4-4fb4-4eef-87ce-478a3d749938" />
 </p>
+
+
+</details>
+
+
+
+
+
+---
+
+<div align="center">
+
+<img src="./Fotos/linea.gif" width="100%">
+
+<img src="./Fotos/logo.png" width="90" alt="Zoriv">
+
+**ZORIV**
+
+<sub>Android · Valencia</sub>
+
+[Volver arriba](#guía-suma)
+
+</div>
+
