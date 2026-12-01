@@ -1,0 +1,39 @@
+plugins {
+    id 'com.android.application' version '9.2.0'
+    id 'org.jetbrains.kotlin.android' version '2.2.10'
+}
+
+android {
+    compileSdk 35
+    namespace "de.syss.MifareClassicTool"
+
+    defaultConfig {
+        applicationId "com.zoriv.app"
+        minSdk 19
+        targetSdk 35
+        versionCode 70
+        versionName "1.0-zoriv (MCT 4.3.1)"
+    }
+
+    androidResources {
+        generateLocaleConfig true
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs << "-Xlint:unchecked" << "-Xlint:deprecation"
+}
+
+dependencies {
+    implementation "androidx.core:core:1.13.1"
+    implementation "androidx.preference:preference:1.2.1"
+    implementation "androidx.appcompat:appcompat:1.6.1"
+}
