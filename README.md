@@ -72,7 +72,7 @@ AE381EA0811B<br>
 
 </p>
 
-[Archivo para suma ab con 10 viajes](sumaab2_10.mct)(mejor usar con suma de cartón)
+[Archivo para suma ab con 10 viajes](claves/sumaab2_10.mct)(mejor usar con suma de cartón)
 
 
 <p>
