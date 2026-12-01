@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LectorNfc", "LectorNfc\LectorNfc.csproj", "{F5C8A658-C19A-4306-9627-05C4FE1317D8}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LectorNfc", "Zoriv\test1\LectorNfc\LectorNfc.csproj", "{F5C8A658-C19A-4306-9627-05C4FE1317D8}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
