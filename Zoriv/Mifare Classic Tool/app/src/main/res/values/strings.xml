@@ -300,6 +300,19 @@
     <string name="zoriv_zone_unknown">sin identificar (%1$d claves SUMA)</string>
     <string name="zoriv_zone_pending">no identificada</string>
     <string name="zoriv_zone_ab">AB</string>
+    <!-- Zoriv (2026-12-06): "Datos / Exportar" section. -->
+    <string name="action_zoriv_export">Datos / Exportar</string>
+    <string name="title_activity_zoriv_export">Datos / Exportar</string>
+    <string name="zoriv_export_waiting">Esperando una tarjeta…</string>
+    <string name="zoriv_export_reading">Leyendo tarjeta…</string>
+    <string name="zoriv_export_done">Datos leídos · pulsa Compartir o Copiar</string>
+    <string name="zoriv_export_failed">No se pudo leer la tarjeta.</string>
+    <string name="zoriv_export_share">Compartir</string>
+    <string name="zoriv_export_copy">Copiar</string>
+    <string name="zoriv_export_copied">Copiado al portapapeles</string>
+    <string name="zoriv_export_nothing">Primero acerca una tarjeta</string>
+    <string name="zoriv_export_hint">Acerca una tarjeta SUMA. Se leen todos los
+        datos y puedes compartirlos o copiarlos.</string>
     <string name="zoriv_total_done_count">Lectura completada · registrados: %1$d</string>
     <string name="zoriv_total_raw_title">Datos SUMA (en bruto, para comprobar)</string>
     <!-- Zoriv (2026-12-03): sector picker in Read Tag. -->

@@ -172,6 +172,14 @@
             android:icon="@drawable/zoriv_ic_read"
             android:label="@string/title_activity_zoriv_total_trips" >
         </activity>
+        <!-- Zoriv (2026-12-06): data export screen. -->
+        <activity
+            android:name=".Activities.ZorivExport"
+            android:configChanges="orientation|screenSize"
+            android:launchMode="singleTop"
+            android:icon="@drawable/zoriv_ic_dump"
+            android:label="@string/title_activity_zoriv_export" >
+        </activity>
         <activity
             android:name=".Activities.ValueBlockTool"
             android:configChanges="orientation|screenSize"

@@ -1,0 +1,284 @@
+/*
+ * Copyright 2026 Zoriv (fork of MIFARE Classic Tool by Gerhard Klostermeier)
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+package de.syss.MifareClassicTool.Activities;
+
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.content.Intent;
+import android.nfc.NfcAdapter;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.util.Log;
+import android.util.SparseArray;
+import android.widget.Button;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import java.io.File;
+
+import de.syss.MifareClassicTool.Common;
+import de.syss.MifareClassicTool.MCReader;
+import de.syss.MifareClassicTool.R;
+
+/**
+ * Zoriv (2026-12-06): "Datos / Exportar" screen. While it is open, a card held
+ * to the device is read automatically and its full dump is shown. The user can
+ * then share or copy the raw data (useful for sending dumps of other zones so
+ * the zone mapping can be completed).
+ * <p>
+ * Reading is automatic and robust: the tag is handled both in
+ * {@link #onCreate(Bundle)} and {@link #onNewIntent(Intent)}, the activity is
+ * {@code singleTop}, and it reads with the bundled {@code suma.keys} plus
+ * {@code std.keys} (common defaults) so both SUMA and default sectors come out.
+ * It does not change any other screen.
+ * @author Zoriv
+ */
+public class ZorivExport extends BasicActivity {
+
+    private static final String LOG_TAG = ZorivExport.class.getSimpleName();
+
+    private final Handler mHandler = new Handler(Looper.getMainLooper());
+    private TextView mStatus;
+    private TextView mDump;
+    private Button mShare;
+    private Button mCopy;
+    private String mDumpText = "";
+    private boolean mBusy = false;
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_zoriv_export);
+        mStatus = findViewById(R.id.textViewZorivExportStatus);
+        mDump = findViewById(R.id.textViewZorivExportDump);
+        mShare = findViewById(R.id.buttonZorivExportShare);
+        mCopy = findViewById(R.id.buttonZorivExportCopy);
+        mStatus.setText(R.string.zoriv_export_waiting);
+        mShare.setEnabled(false);
+        mCopy.setEnabled(false);
+        mShare.setOnClickListener(v -> shareDump());
+        mCopy.setOnClickListener(v -> copyDump());
+        handleTagIntent(getIntent());
+    }
+
+    @Override
+    public void onNewIntent(Intent intent) {
+        setIntent(intent);
+        handleTagIntent(intent);
+    }
+
+    /**
+     * If the intent carries an NFC tag, read it automatically.
+     * @param intent The intent to inspect.
+     */
+    private void handleTagIntent(Intent intent) {
+        if (intent == null || !intent.hasExtra(NfcAdapter.EXTRA_TAG)) {
+            return;
+        }
+        int typeCheck = Common.treatAsNewTag(intent, this);
+        if (typeCheck == -1 || typeCheck == -2) {
+            startActivity(new Intent(this, TagInfoTool.class));
+            return;
+        }
+        if (!mBusy) {
+            readCard();
+        }
+    }
+
+    /**
+     * Read the card and build the full dump text.
+     */
+    private void readCard() {
+        final MCReader reader = Common.checkForTagAndCreateReader(this);
+        if (reader == null) {
+            return;
+        }
+        mBusy = true;
+        mStatus.setText(R.string.zoriv_export_reading);
+        new Thread(() -> {
+            try {
+                File[] keyFiles = keyFiles();
+                if (keyFiles == null || reader.setKeyFile(keyFiles, this) < 1) {
+                    fail(reader);
+                    return;
+                }
+                int lastSector = reader.getSectorCount() - 1;
+                reader.setMappingRange(0, lastSector);
+                int status = -1;
+                while (status < lastSector) {
+                    status = reader.buildNextKeyMapPart();
+                    if (status == -1) {
+                        break;
+                    }
+                }
+                SparseArray<byte[][]> keyMap = reader.getKeyMap();
+                if (keyMap == null || keyMap.size() == 0) {
+                    fail(reader);
+                    return;
+                }
+                SparseArray<String[]> rawDump =
+                        reader.readAsMuchAsPossible(keyMap);
+                byte[] uid = Common.getUID();
+                reader.close();
+                if (rawDump == null || rawDump.size() == 0) {
+                    fail(null);
+                    return;
+                }
+                final String text = buildDump(rawDump, uid, lastSector);
+                mHandler.post(() -> {
+                    mBusy = false;
+                    mDumpText = text;
+                    mDump.setText(text);
+                    mShare.setEnabled(true);
+                    mCopy.setEnabled(true);
+                    mStatus.setText(R.string.zoriv_export_done);
+                });
+            } catch (Exception e) {
+                Log.e(LOG_TAG, "Reading card failed", e);
+                fail(reader);
+            }
+        }).start();
+    }
+
+    /**
+     * The key files to read with: {@code suma.keys} and {@code std.keys} when
+     * present, otherwise every key file in the keys directory.
+     * @return The key files, or null if there are none.
+     */
+    private File[] keyFiles() {
+        File keysDir = Common.getFile(Common.KEYS_DIR);
+        java.util.ArrayList<File> picked = new java.util.ArrayList<>();
+        File suma = new File(keysDir, "suma.keys");
+        File std = new File(keysDir, "std.keys");
+        if (suma.exists()) {
+            picked.add(suma);
+        }
+        if (std.exists()) {
+            picked.add(std);
+        }
+        if (!picked.isEmpty()) {
+            return picked.toArray(new File[0]);
+        }
+        File[] all = keysDir.listFiles();
+        if (all == null || all.length == 0) {
+            return null;
+        }
+        java.util.Arrays.sort(all);
+        return all;
+    }
+
+    /**
+     * Build a readable full dump of the card.
+     * @param rawDump Sectors read from the card, keyed by sector index.
+     * @param uid The card UID, or null.
+     * @param lastSector The last sector index.
+     * @return The dump as text.
+     */
+    private String buildDump(SparseArray<String[]> rawDump, byte[] uid,
+            int lastSector) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Zoriv - volcado SUMA\n");
+        if (uid != null) {
+            sb.append("UID: ").append(Common.bytes2Hex(uid).toUpperCase())
+                    .append('\n');
+        }
+        sb.append('\n');
+        for (int sector = 0; sector <= lastSector; sector++) {
+            sb.append("Sector ").append(sector).append('\n');
+            String[] blocks = rawDump.get(sector);
+            if (blocks == null) {
+                sb.append("  (sin clave / no leído)\n");
+                continue;
+            }
+            for (String block : blocks) {
+                if (block == null) {
+                    continue;
+                }
+                sb.append("  ").append(spaceHex(block)).append('\n');
+            }
+        }
+        return sb.toString().trim();
+    }
+
+    /**
+     * Group a hex block into byte pairs separated by spaces.
+     * @param block The hex block.
+     * @return The spaced hex string.
+     */
+    private String spaceHex(String block) {
+        StringBuilder sb = new StringBuilder();
+        String b = block.toUpperCase();
+        for (int i = 0; i < b.length(); i += 2) {
+            if (i > 0) {
+                sb.append(' ');
+            }
+            sb.append(b, i, Math.min(i + 2, b.length()));
+        }
+        return sb.toString();
+    }
+
+    /**
+     * Share the dump text through the Android share sheet.
+     */
+    private void shareDump() {
+        if (mDumpText.isEmpty()) {
+            Toast.makeText(this, R.string.zoriv_export_nothing,
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
+        Intent send = new Intent(Intent.ACTION_SEND);
+        send.setType("text/plain");
+        send.putExtra(Intent.EXTRA_TEXT, mDumpText);
+        startActivity(Intent.createChooser(send,
+                getString(R.string.zoriv_export_share)));
+    }
+
+    /**
+     * Copy the dump text to the clipboard.
+     */
+    private void copyDump() {
+        if (mDumpText.isEmpty()) {
+            Toast.makeText(this, R.string.zoriv_export_nothing,
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
+        ClipboardManager cm =
+                (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+        if (cm != null) {
+            cm.setPrimaryClip(ClipData.newPlainText("Zoriv dump", mDumpText));
+            Toast.makeText(this, R.string.zoriv_export_copied,
+                    Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    /**
+     * Report a failed read on the UI thread and get ready for the next tag.
+     * @param reader Reader to close, or null if already closed.
+     */
+    private void fail(MCReader reader) {
+        if (reader != null) {
+            reader.close();
+        }
+        mHandler.post(() -> {
+            mBusy = false;
+            mStatus.setText(R.string.zoriv_export_failed);
+        });
+    }
+}

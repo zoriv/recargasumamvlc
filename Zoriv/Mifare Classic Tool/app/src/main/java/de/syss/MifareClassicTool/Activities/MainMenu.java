@@ -827,6 +827,18 @@ public class MainMenu extends AppCompatActivity {
     }
 
     /**
+     * Zoriv (2026-12-06): show the "Datos / Exportar" screen
+     * ({@link ZorivExport}), which reads a card and lets the user share or
+     * copy its full dump.
+     * @param view The View object that triggered the method.
+     * @see ZorivExport
+     */
+    public void onShowZorivExport(View view) {
+        Intent intent = new Intent(this, ZorivExport.class);
+        startActivity(intent);
+    }
+
+    /**
      * Open a file chooser ({@link FileChooser}). The
      * Activity result will be processed in
      * {@link #onActivityResult(int, int, Intent)}.
