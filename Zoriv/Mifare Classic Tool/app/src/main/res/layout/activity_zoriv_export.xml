@@ -43,7 +43,7 @@
             android:id="@+id/buttonZorivExportShare"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="0.5"
+            android:layout_weight="0.33"
             android:layout_marginEnd="6dp"
             android:text="@string/zoriv_export_share" />
 
@@ -51,9 +51,17 @@
             android:id="@+id/buttonZorivExportCopy"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="0.5"
+            android:layout_weight="0.33"
             android:layout_marginStart="6dp"
             android:text="@string/zoriv_export_copy" />
+
+        <Button
+            android:id="@+id/buttonZorivExportSave"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="0.33"
+            android:layout_marginStart="6dp"
+            android:text="@string/zoriv_export_save" />
 
     </LinearLayout>
 

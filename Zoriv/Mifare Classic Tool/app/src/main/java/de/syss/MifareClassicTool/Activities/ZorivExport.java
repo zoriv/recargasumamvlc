@@ -32,6 +32,11 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import java.io.File;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Date;
+import java.util.Locale;
 
 import de.syss.MifareClassicTool.Common;
 import de.syss.MifareClassicTool.MCReader;
@@ -59,7 +64,10 @@ public class ZorivExport extends BasicActivity {
     private TextView mDump;
     private Button mShare;
     private Button mCopy;
+    private Button mSave;
     private String mDumpText = "";
+    private String[] mMctLines = null;
+    private String mUidStr = "unknown";
     private boolean mBusy = false;
 
     @Override
@@ -70,11 +78,14 @@ public class ZorivExport extends BasicActivity {
         mDump = findViewById(R.id.textViewZorivExportDump);
         mShare = findViewById(R.id.buttonZorivExportShare);
         mCopy = findViewById(R.id.buttonZorivExportCopy);
+        mSave = findViewById(R.id.buttonZorivExportSave);
         mStatus.setText(R.string.zoriv_export_waiting);
         mShare.setEnabled(false);
         mCopy.setEnabled(false);
+        mSave.setEnabled(false);
         mShare.setOnClickListener(v -> shareDump());
         mCopy.setOnClickListener(v -> copyDump());
+        mSave.setOnClickListener(v -> saveDump());
         handleTagIntent(getIntent());
     }
 
@@ -142,12 +153,18 @@ public class ZorivExport extends BasicActivity {
                     return;
                 }
                 final String text = buildDump(rawDump, uid, lastSector);
+                final String[] mct = buildMct(rawDump, lastSector);
+                final String uidStr = (uid != null)
+                        ? Common.bytes2Hex(uid).toUpperCase() : "unknown";
                 mHandler.post(() -> {
                     mBusy = false;
                     mDumpText = text;
+                    mMctLines = mct;
+                    mUidStr = uidStr;
                     mDump.setText(text);
                     mShare.setEnabled(true);
                     mCopy.setEnabled(true);
+                    mSave.setEnabled(true);
                     mStatus.setText(R.string.zoriv_export_done);
                 });
             } catch (Exception e) {
@@ -215,6 +232,50 @@ public class ZorivExport extends BasicActivity {
             }
         }
         return sb.toString().trim();
+    }
+
+    /**
+     * Build the dump in MCT format ("+Sector: N" headers, raw block hex,
+     * "*..." for unreadable sectors), ready to save as a .mct file.
+     * @param rawDump Sectors read from the card, keyed by sector index.
+     * @param lastSector The last sector index.
+     * @return The dump lines.
+     */
+    private String[] buildMct(SparseArray<String[]> rawDump, int lastSector) {
+        ArrayList<String> lines = new ArrayList<>();
+        for (int sector = 0; sector <= lastSector; sector++) {
+            lines.add("+Sector: " + sector);
+            String[] blocks = rawDump.get(sector);
+            if (blocks != null) {
+                Collections.addAll(lines, blocks);
+            } else {
+                lines.add("*No keys found or dead sector");
+            }
+        }
+        return lines.toArray(new String[0]);
+    }
+
+    /**
+     * Save the dump as a .mct file in the dump-files directory.
+     */
+    private void saveDump() {
+        if (mMctLines == null || mMctLines.length == 0) {
+            Toast.makeText(this, R.string.zoriv_export_nothing,
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
+        String ts = new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US)
+                .format(new Date());
+        String fileName = "SUMA_" + mUidStr + "_" + ts + ".mct";
+        File dest = new File(Common.getFile(Common.DUMPS_DIR), fileName);
+        boolean ok = Common.saveFile(dest, mMctLines, false);
+        if (ok) {
+            Toast.makeText(this, getString(R.string.zoriv_export_saved,
+                    fileName), Toast.LENGTH_LONG).show();
+        } else {
+            Toast.makeText(this, R.string.zoriv_export_save_failed,
+                    Toast.LENGTH_LONG).show();
+        }
     }
 
     /**

@@ -288,8 +288,8 @@
     <string name="title_activity_zoriv_total_trips">Número total</string>
     <string name="zoriv_total_label">viajes restantes</string>
     <string name="zoriv_total_hint">Acerca una tarjeta SUMA a la parte trasera
-        del teléfono. Se lee con las claves de SUMA y se muestra el número total
-        de viajes registrados en la tarjeta.</string>
+        del teléfono. Se lee sola y se muestran los viajes que te quedan y la
+        zona de la tarjeta.</string>
     <string name="zoriv_total_waiting">Esperando una tarjeta…</string>
     <string name="zoriv_total_reading">Leyendo tarjeta…</string>
     <string name="zoriv_total_done">Lectura completada</string>
@@ -309,6 +309,9 @@
     <string name="zoriv_export_failed">No se pudo leer la tarjeta.</string>
     <string name="zoriv_export_share">Compartir</string>
     <string name="zoriv_export_copy">Copiar</string>
+    <string name="zoriv_export_save">Guardar</string>
+    <string name="zoriv_export_saved">Guardado: %1$s</string>
+    <string name="zoriv_export_save_failed">No se pudo guardar el volcado.</string>
     <string name="zoriv_export_copied">Copiado al portapapeles</string>
     <string name="zoriv_export_nothing">Primero acerca una tarjeta</string>
     <string name="zoriv_export_hint">Acerca una tarjeta SUMA. Se leen todos los
