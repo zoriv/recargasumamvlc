@@ -165,6 +165,10 @@ public class ZorivTotalTrips extends BasicActivity {
                     mBusy = false;
                     mTotal.setText(remaining >= 0
                             ? String.valueOf(remaining) : "—");
+                    // Green when trips remain, red when empty, white if unknown.
+                    int color = remaining > 0 ? 0xFF4CAF50
+                            : (remaining == 0 ? 0xFFF44336 : 0xFFFFFFFF);
+                    mTotal.setTextColor(color);
                     mZone.setText(getString(R.string.zoriv_total_zone, zone));
                     mRaw.setText(raw);
                     mStatus.setText(getString(
@@ -347,6 +351,7 @@ public class ZorivTotalTrips extends BasicActivity {
         mHandler.post(() -> {
             mBusy = false;
             mTotal.setText("—");
+            mTotal.setTextColor(0xFFFFFFFF);
             mZone.setText("");
             mRaw.setText("");
             mStatus.setText(R.string.zoriv_total_failed);
