@@ -296,6 +296,7 @@
     <string name="zoriv_total_failed">No se pudo leer la tarjeta. Añade más
         claves en Editar/Añadir fichero de claves e inténtalo de nuevo.</string>
     <string name="zoriv_total_zone">Zona: %1$s</string>
+    <string name="zoriv_total_registered">Registrados: %1$d</string>
     <string name="zoriv_zone_all">Todas las zonas (A·B·C·D)</string>
     <string name="zoriv_zone_unknown">sin identificar (%1$d claves SUMA)</string>
     <string name="zoriv_zone_pending">no identificada</string>

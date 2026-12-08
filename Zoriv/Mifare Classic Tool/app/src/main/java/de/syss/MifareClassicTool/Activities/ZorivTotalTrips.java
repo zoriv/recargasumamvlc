@@ -74,6 +74,7 @@ public class ZorivTotalTrips extends BasicActivity {
     private TextView mStatus;
     private TextView mTotal;
     private TextView mZone;
+    private TextView mRegistered;
     private TextView mRaw;
     private boolean mBusy = false;
 
@@ -86,10 +87,12 @@ public class ZorivTotalTrips extends BasicActivity {
         mStatus = findViewById(R.id.textViewZorivTotalStatus);
         mTotal = findViewById(R.id.textViewZorivTotalValue);
         mZone = findViewById(R.id.textViewZorivTotalZone);
+        mRegistered = findViewById(R.id.textViewZorivTotalRegistered);
         mRaw = findViewById(R.id.textViewZorivTotalRaw);
         mStatus.setText(R.string.zoriv_total_waiting);
         mTotal.setText("—");
         mZone.setText("");
+        mRegistered.setText("");
         mRaw.setText("");
         // In case the system delivered the tag by (re)creating this activity.
         handleTagIntent(getIntent());
@@ -168,14 +171,13 @@ public class ZorivTotalTrips extends BasicActivity {
                     mBusy = false;
                     mTotal.setText(remaining >= 0
                             ? String.valueOf(remaining) : "—");
-                    // Green when trips remain, red when empty, white if unknown.
-                    int color = remaining > 0 ? 0xFF4CAF50
-                            : (remaining == 0 ? 0xFFF44336 : 0xFFFFFFFF);
-                    mTotal.setTextColor(color);
+                    // Neutral grey, no colour coding (clean / "IA" style).
+                    mTotal.setTextColor(0xFFBDBDBD);
                     mZone.setText(getString(R.string.zoriv_total_zone, zone));
+                    mRegistered.setText(getString(
+                            R.string.zoriv_total_registered, registered));
                     mRaw.setText(raw);
-                    mStatus.setText(getString(
-                            R.string.zoriv_total_done_count, registered));
+                    mStatus.setText(R.string.zoriv_total_done);
                 });
             } catch (Exception e) {
                 Log.e(LOG_TAG, "Reading card failed", e);
@@ -354,8 +356,9 @@ public class ZorivTotalTrips extends BasicActivity {
         mHandler.post(() -> {
             mBusy = false;
             mTotal.setText("—");
-            mTotal.setTextColor(0xFFFFFFFF);
+            mTotal.setTextColor(0xFFBDBDBD);
             mZone.setText("");
+            mRegistered.setText("");
             mRaw.setText("");
             mStatus.setText(R.string.zoriv_total_failed);
         });
