@@ -24,6 +24,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 import android.util.SparseArray;
+import android.view.WindowManager;
 import android.widget.TextView;
 
 import java.io.File;
@@ -80,6 +81,8 @@ public class ZorivTotalTrips extends BasicActivity {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_zoriv_total_trips);
+        // Keep the screen on while reading cards.
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         mStatus = findViewById(R.id.textViewZorivTotalStatus);
         mTotal = findViewById(R.id.textViewZorivTotalValue);
         mZone = findViewById(R.id.textViewZorivTotalZone);
