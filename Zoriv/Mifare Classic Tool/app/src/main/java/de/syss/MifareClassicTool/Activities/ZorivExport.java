@@ -27,6 +27,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 import android.util.SparseArray;
+import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -74,6 +75,8 @@ public class ZorivExport extends BasicActivity {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_zoriv_export);
+        // Keep the screen on while reading cards.
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         mStatus = findViewById(R.id.textViewZorivExportStatus);
         mDump = findViewById(R.id.textViewZorivExportDump);
         mShare = findViewById(R.id.buttonZorivExportShare);
