@@ -224,6 +224,9 @@ public class ZorivExport extends BasicActivity {
             sb.append("UID: ").append(Common.bytes2Hex(uid).toUpperCase())
                     .append('\n');
         }
+        String now = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US)
+                .format(new Date());
+        sb.append("Fecha: ").append(now).append('\n');
         sb.append('\n');
         for (int sector = 0; sector <= lastSector; sector++) {
             sb.append("Sector ").append(sector).append('\n');
