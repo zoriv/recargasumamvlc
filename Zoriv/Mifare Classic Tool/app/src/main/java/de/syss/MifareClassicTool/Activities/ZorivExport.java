@@ -62,6 +62,7 @@ public class ZorivExport extends BasicActivity {
 
     private final Handler mHandler = new Handler(Looper.getMainLooper());
     private TextView mStatus;
+    private TextView mHeader;
     private TextView mDump;
     private Button mShare;
     private Button mCopy;
@@ -78,6 +79,7 @@ public class ZorivExport extends BasicActivity {
         // Keep the screen on while reading cards.
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         mStatus = findViewById(R.id.textViewZorivExportStatus);
+        mHeader = findViewById(R.id.textViewZorivExportHeader);
         mDump = findViewById(R.id.textViewZorivExportDump);
         mShare = findViewById(R.id.buttonZorivExportShare);
         mCopy = findViewById(R.id.buttonZorivExportCopy);
@@ -159,11 +161,14 @@ public class ZorivExport extends BasicActivity {
                 final String[] mct = buildMct(rawDump, lastSector);
                 final String uidStr = (uid != null)
                         ? Common.bytes2Hex(uid).toUpperCase() : "unknown";
+                final int sectorsRead = rawDump.size();
                 mHandler.post(() -> {
                     mBusy = false;
                     mDumpText = text;
                     mMctLines = mct;
                     mUidStr = uidStr;
+                    mHeader.setText(getString(
+                            R.string.zoriv_export_header, uidStr, sectorsRead));
                     mDump.setText(text);
                     mShare.setEnabled(true);
                     mCopy.setEnabled(true);
@@ -342,6 +347,7 @@ public class ZorivExport extends BasicActivity {
         }
         mHandler.post(() -> {
             mBusy = false;
+            mHeader.setText("");
             mStatus.setText(R.string.zoriv_export_failed);
         });
     }
