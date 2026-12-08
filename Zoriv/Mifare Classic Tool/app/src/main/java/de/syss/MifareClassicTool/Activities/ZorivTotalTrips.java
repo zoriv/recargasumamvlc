@@ -182,7 +182,11 @@ public class ZorivTotalTrips extends BasicActivity {
                     mRegistered.setText(getString(
                             R.string.zoriv_total_registered, registered));
                     mRaw.setText(raw);
-                    mStatus.setText(R.string.zoriv_total_done);
+                    // If the balance could not be found, the card is probably
+                    // not a SUMA card: say so clearly instead of a bare "done".
+                    mStatus.setText(remaining >= 0
+                            ? R.string.zoriv_total_done
+                            : R.string.zoriv_total_not_suma);
                 });
             } catch (Exception e) {
                 Log.e(LOG_TAG, "Reading card failed", e);

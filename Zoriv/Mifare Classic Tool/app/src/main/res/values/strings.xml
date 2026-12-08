@@ -294,6 +294,8 @@
     <string name="zoriv_total_waiting">Esperando una tarjeta…</string>
     <string name="zoriv_total_reading">Leyendo tarjeta…</string>
     <string name="zoriv_total_done">Lectura completada</string>
+    <string name="zoriv_total_not_suma">No parece una tarjeta SUMA (no se pudo
+        leer el saldo de viajes).</string>
     <string name="zoriv_total_failed">No se pudo leer la tarjeta. Añade más
         claves en Editar/Añadir fichero de claves e inténtalo de nuevo.</string>
     <string name="zoriv_total_zone">Zona: %1$s</string>
