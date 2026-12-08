@@ -1,5 +1,23 @@
 Changelog of MifareClassicTool (MCT):
 
+Zoriv 1.2 (fork SUMA / Metrovalencia):
+ * Número total: viajes registrados en su propia línea y número
+   grande en gris neutro (sin colores verde/rojo).
+ * Número total: singular/plural ("1 viaje restante" / "N viajes
+   restantes").
+ * Número total: aviso claro cuando la tarjeta no parece SUMA.
+ * Datos/Exportar: cabecera con UID y número de sectores leídos.
+ * Datos/Exportar: fecha y hora incluidas en el volcado.
+ * Número total y Datos/Exportar: la pantalla se mantiene encendida
+   mientras se lee la tarjeta.
+
+Zoriv 1.1 (fork SUMA / Metrovalencia):
+ * Pantalla "Número total": lee sola la tarjeta SUMA y muestra los
+   viajes restantes y la zona (AB reconocida).
+ * Pantalla "Datos / Exportar": lee la tarjeta y permite compartir,
+   copiar o guardar el volcado (.mct).
+ * Lectura de sector concreto desde "Read tag".
+
 Version 4.3.1:
  * Target Android SDK 35.
  * Fixed one possible crash.
