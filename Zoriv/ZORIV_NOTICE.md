@@ -33,6 +33,29 @@ copyright notices have been kept.
   `MainMenu.java`, a manifest `<activity>` entry, and added strings. The
   existing Read Tag flow and all settings are left unchanged.
 
+## Changes made for SUMA / Metrovalencia (2026-12)
+
+- New "Número total" section (`ZorivTotalTrips`): while open, a SUMA card
+  held to the phone is read automatically (only the bundled `suma.keys`, so
+  it is fast and needs no key-mapping screen) and the screen shows the
+  remaining trips (big grey number, with singular/plural label), the zone
+  (AB recognised), the number of registered trip records on its own line,
+  and the raw SUMA blocks. If the balance cannot be found it says the card
+  does not look like a SUMA card.
+- New "Datos / Exportar" section (`ZorivExport`): reads the card and lets you
+  share, copy or save (`.mct`) the full dump, with a header line showing the
+  UID and sectors read and the date/time included in the exported text.
+- "Read tag" gained a sector picker to open one specific sector after a read
+  (the original "show everything" behaviour is kept as a neutral button).
+- Both Zoriv screens keep the display on while reading a card.
+- versionName changed to `1.2-zoriv (MCT 4.3.1)`.
+
+New files only for the above: `ZorivTotalTrips.java`, `ZorivExport.java`,
+`activity_zoriv_total_trips.xml`, `activity_zoriv_export.xml`, plus the
+`suma.keys` file, new strings, new main-menu tiles with their handlers in
+`MainMenu.java`, and manifest `<activity>` entries. These screens only read
+cards; nothing recharges or writes to a SUMA card.
+
 All functionality (reading, writing, cloning UID, editing dumps, key files,
 tools) is unchanged. The "Help & Info" screen still credits the original
 author, as the licence requires.
