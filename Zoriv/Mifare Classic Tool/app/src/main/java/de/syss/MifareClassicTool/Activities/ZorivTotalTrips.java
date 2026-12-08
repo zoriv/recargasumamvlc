@@ -73,6 +73,7 @@ public class ZorivTotalTrips extends BasicActivity {
     private final Handler mHandler = new Handler(Looper.getMainLooper());
     private TextView mStatus;
     private TextView mTotal;
+    private TextView mLabel;
     private TextView mZone;
     private TextView mRegistered;
     private TextView mRaw;
@@ -86,6 +87,7 @@ public class ZorivTotalTrips extends BasicActivity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         mStatus = findViewById(R.id.textViewZorivTotalStatus);
         mTotal = findViewById(R.id.textViewZorivTotalValue);
+        mLabel = findViewById(R.id.textViewZorivTotalLabel);
         mZone = findViewById(R.id.textViewZorivTotalZone);
         mRegistered = findViewById(R.id.textViewZorivTotalRegistered);
         mRaw = findViewById(R.id.textViewZorivTotalRaw);
@@ -173,6 +175,9 @@ public class ZorivTotalTrips extends BasicActivity {
                             ? String.valueOf(remaining) : "—");
                     // Neutral grey, no colour coding (clean / "IA" style).
                     mTotal.setTextColor(0xFFBDBDBD);
+                    mLabel.setText(remaining == 1
+                            ? R.string.zoriv_total_label_one
+                            : R.string.zoriv_total_label);
                     mZone.setText(getString(R.string.zoriv_total_zone, zone));
                     mRegistered.setText(getString(
                             R.string.zoriv_total_registered, registered));
