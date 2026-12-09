@@ -311,7 +311,7 @@
     <string name="zoriv_export_waiting">Esperando una tarjeta…</string>
     <string name="zoriv_export_reading">Leyendo tarjeta…</string>
     <string name="zoriv_export_done">Datos leídos · pulsa Compartir o Copiar</string>
-    <string name="zoriv_export_header">UID: %1$s · %2$d sectores leídos</string>
+    <string name="zoriv_export_header">UID: %1$s · %2$d sectores · %3$s</string>
     <string name="zoriv_export_failed">No se pudo leer la tarjeta.</string>
     <string name="zoriv_export_share">Compartir</string>
     <string name="zoriv_export_copy">Copiar</string>

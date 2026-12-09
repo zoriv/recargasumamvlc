@@ -162,13 +162,15 @@ public class ZorivExport extends BasicActivity {
                 final String uidStr = (uid != null)
                         ? Common.bytes2Hex(uid).toUpperCase() : "unknown";
                 final int sectorsRead = rawDump.size();
+                final String readTime = new SimpleDateFormat(
+                        "yyyy-MM-dd HH:mm", Locale.US).format(new Date());
                 mHandler.post(() -> {
                     mBusy = false;
                     mDumpText = text;
                     mMctLines = mct;
                     mUidStr = uidStr;
-                    mHeader.setText(getString(
-                            R.string.zoriv_export_header, uidStr, sectorsRead));
+                    mHeader.setText(getString(R.string.zoriv_export_header,
+                            uidStr, sectorsRead, readTime));
                     mDump.setText(text);
                     mShare.setEnabled(true);
                     mCopy.setEnabled(true);
