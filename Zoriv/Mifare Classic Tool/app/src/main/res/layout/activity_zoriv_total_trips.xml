@@ -67,6 +67,15 @@
             android:textColor="#BDBDBD" />
 
         <TextView
+            android:id="@+id/textViewZorivTotalUid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:textSize="13sp"
+            android:textColor="#9E9E9E" />
+
+        <TextView
             android:id="@+id/textViewZorivTotalStatus"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

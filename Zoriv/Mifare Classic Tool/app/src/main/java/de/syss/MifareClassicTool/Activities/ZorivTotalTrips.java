@@ -76,6 +76,7 @@ public class ZorivTotalTrips extends BasicActivity {
     private TextView mLabel;
     private TextView mZone;
     private TextView mRegistered;
+    private TextView mUid;
     private TextView mRaw;
     private boolean mBusy = false;
 
@@ -90,11 +91,13 @@ public class ZorivTotalTrips extends BasicActivity {
         mLabel = findViewById(R.id.textViewZorivTotalLabel);
         mZone = findViewById(R.id.textViewZorivTotalZone);
         mRegistered = findViewById(R.id.textViewZorivTotalRegistered);
+        mUid = findViewById(R.id.textViewZorivTotalUid);
         mRaw = findViewById(R.id.textViewZorivTotalRaw);
         mStatus.setText(R.string.zoriv_total_waiting);
         mTotal.setText("—");
         mZone.setText("");
         mRegistered.setText("");
+        mUid.setText("");
         mRaw.setText("");
         // In case the system delivered the tag by (re)creating this activity.
         handleTagIntent(getIntent());
@@ -160,6 +163,7 @@ public class ZorivTotalTrips extends BasicActivity {
                 }
                 SparseArray<String[]> rawDump =
                         reader.readAsMuchAsPossible(keyMap);
+                byte[] uid = Common.getUID();
                 reader.close();
                 if (rawDump == null || rawDump.size() == 0) {
                     fail(null);
@@ -169,6 +173,8 @@ public class ZorivTotalTrips extends BasicActivity {
                 final int registered = countTripRecords(rawDump);
                 final String zone = zoneLabel(rawDump);
                 final String raw = buildRawReport(rawDump);
+                final String uidStr = (uid != null)
+                        ? Common.bytes2Hex(uid).toUpperCase() : "—";
                 mHandler.post(() -> {
                     mBusy = false;
                     mTotal.setText(remaining >= 0
@@ -181,6 +187,7 @@ public class ZorivTotalTrips extends BasicActivity {
                     mZone.setText(getString(R.string.zoriv_total_zone, zone));
                     mRegistered.setText(getString(
                             R.string.zoriv_total_registered, registered));
+                    mUid.setText(getString(R.string.zoriv_total_uid, uidStr));
                     mRaw.setText(raw);
                     // If the balance could not be found, the card is probably
                     // not a SUMA card: say so clearly instead of a bare "done".
@@ -368,6 +375,7 @@ public class ZorivTotalTrips extends BasicActivity {
             mTotal.setTextColor(0xFFBDBDBD);
             mZone.setText("");
             mRegistered.setText("");
+            mUid.setText("");
             mRaw.setText("");
             mStatus.setText(R.string.zoriv_total_failed);
         });
