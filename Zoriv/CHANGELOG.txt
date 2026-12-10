@@ -1,5 +1,19 @@
 Changelog of MifareClassicTool (MCT):
 
+Zoriv 1.4 (fork SUMA / Metrovalencia):
+ * Número total: fecha y hora de la lectura, etiqueta "sin viajes"
+   cuando quedan 0, pie con la versión de la app y botón para copiar
+   el resumen (viajes, zona, UID, hora) al portapapeles.
+ * Número total y Datos/Exportar: vibración corta al leer con éxito.
+ * Datos/Exportar: sectores SUMA etiquetados en el volcado
+   (fabricante/UID, saldo/contrato, título/zona, viajes) y versión de
+   la app incluida en el texto.
+
+Zoriv 1.3 (fork SUMA / Metrovalencia):
+ * Número total: muestra el UID de la tarjeta en pantalla.
+ * Datos/Exportar: hora de lectura en la cabecera (UID · sectores ·
+   fecha/hora).
+
 Zoriv 1.2 (fork SUMA / Metrovalencia):
  * Número total: viajes registrados en su propia línea y número
    grande en gris neutro (sin colores verde/rojo).
