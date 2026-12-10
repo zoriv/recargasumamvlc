@@ -288,6 +288,7 @@
     <string name="title_activity_zoriv_total_trips">Número total</string>
     <string name="zoriv_total_label">viajes restantes</string>
     <string name="zoriv_total_label_one">viaje restante</string>
+    <string name="zoriv_total_label_none">sin viajes</string>
     <string name="zoriv_total_hint">Acerca una tarjeta SUMA a la parte trasera
         del teléfono. Se lee sola y se muestran los viajes que te quedan y la
         zona de la tarjeta.</string>

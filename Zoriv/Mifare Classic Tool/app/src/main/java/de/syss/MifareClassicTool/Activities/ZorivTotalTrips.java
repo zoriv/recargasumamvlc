@@ -189,9 +189,15 @@ public class ZorivTotalTrips extends BasicActivity {
                             ? String.valueOf(remaining) : "—");
                     // Neutral grey, no colour coding (clean / "IA" style).
                     mTotal.setTextColor(0xFFBDBDBD);
-                    mLabel.setText(remaining == 1
-                            ? R.string.zoriv_total_label_one
-                            : R.string.zoriv_total_label);
+                    int labelRes;
+                    if (remaining == 0) {
+                        labelRes = R.string.zoriv_total_label_none;
+                    } else if (remaining == 1) {
+                        labelRes = R.string.zoriv_total_label_one;
+                    } else {
+                        labelRes = R.string.zoriv_total_label;
+                    }
+                    mLabel.setText(labelRes);
                     mZone.setText(getString(R.string.zoriv_total_zone, zone));
                     mRegistered.setText(getString(
                             R.string.zoriv_total_registered, registered));
