@@ -235,8 +235,9 @@ public class ZorivExport extends BasicActivity {
         sb.append("Fecha: ").append(now).append('\n');
         sb.append('\n');
         for (int sector = 0; sector <= lastSector; sector++) {
-            sb.append("Sector ").append(sector).append('\n');
             String[] blocks = rawDump.get(sector);
+            sb.append("Sector ").append(sector)
+                    .append(sectorNote(sector, blocks)).append('\n');
             if (blocks == null) {
                 sb.append("  (sin clave / no leído)\n");
                 continue;
@@ -249,6 +250,48 @@ public class ZorivExport extends BasicActivity {
             }
         }
         return sb.toString().trim();
+    }
+
+    /**
+     * A short human note about a known SUMA sector, e.g. " (saldo / contrato)".
+     * Returns an empty string for sectors with no known meaning.
+     * @param sector The sector index.
+     * @param blocks The sector's blocks, or null if unreadable.
+     * @return The note (with a leading space) or an empty string.
+     */
+    private String sectorNote(int sector, String[] blocks) {
+        if (sector == 0) {
+            return " (fabricante / UID)";
+        }
+        if (sector == 1) {
+            return " (saldo / contrato)";
+        }
+        if (sector == 3) {
+            return " (título / zona)";
+        }
+        if (blocks != null) {
+            for (String block : blocks) {
+                if (isTripRecordBlock(block)) {
+                    return " (viajes)";
+                }
+            }
+        }
+        return "";
+    }
+
+    /**
+     * True when a block carries the SUMA trip-record signature: bytes 1–2
+     * {@code 98 9e} and byte 13 {@code 08}.
+     * @param block Block as a 32-character hex string, or null.
+     * @return Whether the block looks like a SUMA trip record.
+     */
+    private boolean isTripRecordBlock(String block) {
+        if (block == null || block.length() != 32 || block.indexOf('-') != -1) {
+            return false;
+        }
+        String b = block.toUpperCase();
+        return b.regionMatches(2, "989E", 0, 4)
+                && b.regionMatches(26, "08", 0, 2);
     }
 
     /**
