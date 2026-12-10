@@ -28,6 +28,9 @@ import android.view.WindowManager;
 import android.widget.TextView;
 
 import java.io.File;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
 
 import de.syss.MifareClassicTool.Common;
 import de.syss.MifareClassicTool.MCReader;
@@ -77,6 +80,7 @@ public class ZorivTotalTrips extends BasicActivity {
     private TextView mZone;
     private TextView mRegistered;
     private TextView mUid;
+    private TextView mTime;
     private TextView mRaw;
     private boolean mBusy = false;
 
@@ -92,12 +96,14 @@ public class ZorivTotalTrips extends BasicActivity {
         mZone = findViewById(R.id.textViewZorivTotalZone);
         mRegistered = findViewById(R.id.textViewZorivTotalRegistered);
         mUid = findViewById(R.id.textViewZorivTotalUid);
+        mTime = findViewById(R.id.textViewZorivTotalTime);
         mRaw = findViewById(R.id.textViewZorivTotalRaw);
         mStatus.setText(R.string.zoriv_total_waiting);
         mTotal.setText("—");
         mZone.setText("");
         mRegistered.setText("");
         mUid.setText("");
+        mTime.setText("");
         mRaw.setText("");
         // In case the system delivered the tag by (re)creating this activity.
         handleTagIntent(getIntent());
@@ -175,6 +181,8 @@ public class ZorivTotalTrips extends BasicActivity {
                 final String raw = buildRawReport(rawDump);
                 final String uidStr = (uid != null)
                         ? Common.bytes2Hex(uid).toUpperCase() : "—";
+                final String readTime = new SimpleDateFormat(
+                        "yyyy-MM-dd HH:mm", Locale.US).format(new Date());
                 mHandler.post(() -> {
                     mBusy = false;
                     mTotal.setText(remaining >= 0
@@ -188,6 +196,7 @@ public class ZorivTotalTrips extends BasicActivity {
                     mRegistered.setText(getString(
                             R.string.zoriv_total_registered, registered));
                     mUid.setText(getString(R.string.zoriv_total_uid, uidStr));
+                    mTime.setText(getString(R.string.zoriv_total_time, readTime));
                     mRaw.setText(raw);
                     // If the balance could not be found, the card is probably
                     // not a SUMA card: say so clearly instead of a bare "done".
@@ -376,6 +385,7 @@ public class ZorivTotalTrips extends BasicActivity {
             mZone.setText("");
             mRegistered.setText("");
             mUid.setText("");
+            mTime.setText("");
             mRaw.setText("");
             mStatus.setText(R.string.zoriv_total_failed);
         });
