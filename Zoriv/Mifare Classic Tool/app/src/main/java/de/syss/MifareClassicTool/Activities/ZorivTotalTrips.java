@@ -17,6 +17,9 @@
 
 package de.syss.MifareClassicTool.Activities;
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
 import android.content.Intent;
 import android.nfc.NfcAdapter;
 import android.os.Bundle;
@@ -25,7 +28,9 @@ import android.os.Looper;
 import android.util.Log;
 import android.util.SparseArray;
 import android.view.WindowManager;
+import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import java.io.File;
 import java.text.SimpleDateFormat;
@@ -82,6 +87,8 @@ public class ZorivTotalTrips extends BasicActivity {
     private TextView mUid;
     private TextView mTime;
     private TextView mRaw;
+    private Button mCopy;
+    private String mSummary = "";
     private boolean mBusy = false;
 
     @Override
@@ -98,6 +105,8 @@ public class ZorivTotalTrips extends BasicActivity {
         mUid = findViewById(R.id.textViewZorivTotalUid);
         mTime = findViewById(R.id.textViewZorivTotalTime);
         mRaw = findViewById(R.id.textViewZorivTotalRaw);
+        mCopy = findViewById(R.id.buttonZorivTotalCopy);
+        mCopy.setOnClickListener(v -> copySummary());
         mStatus.setText(R.string.zoriv_total_waiting);
         mTotal.setText("—");
         mZone.setText("");
@@ -108,6 +117,22 @@ public class ZorivTotalTrips extends BasicActivity {
         showVersion();
         // In case the system delivered the tag by (re)creating this activity.
         handleTagIntent(getIntent());
+    }
+
+    /**
+     * Copy the last read summary (trips, zone, UID, time) to the clipboard.
+     */
+    private void copySummary() {
+        if (mSummary.isEmpty()) {
+            return;
+        }
+        ClipboardManager cm =
+                (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+        if (cm != null) {
+            cm.setPrimaryClip(ClipData.newPlainText("Zoriv SUMA", mSummary));
+            Toast.makeText(this, R.string.zoriv_total_copied,
+                    Toast.LENGTH_SHORT).show();
+        }
     }
 
     /**
@@ -227,6 +252,14 @@ public class ZorivTotalTrips extends BasicActivity {
                     mStatus.setText(remaining >= 0
                             ? R.string.zoriv_total_done
                             : R.string.zoriv_total_not_suma);
+                    mSummary = "SUMA" + "\n"
+                            + "Viajes restantes: "
+                            + (remaining >= 0 ? remaining : "?") + "\n"
+                            + "Registrados: " + registered + "\n"
+                            + "Zona: " + zone + "\n"
+                            + "UID: " + uidStr + "\n"
+                            + "Leído: " + readTime;
+                    mCopy.setEnabled(true);
                 });
             } catch (Exception e) {
                 Log.e(LOG_TAG, "Reading card failed", e);
@@ -411,6 +444,8 @@ public class ZorivTotalTrips extends BasicActivity {
             mUid.setText("");
             mTime.setText("");
             mRaw.setText("");
+            mSummary = "";
+            mCopy.setEnabled(false);
             mStatus.setText(R.string.zoriv_total_failed);
         });
     }
