@@ -105,8 +105,26 @@ public class ZorivTotalTrips extends BasicActivity {
         mUid.setText("");
         mTime.setText("");
         mRaw.setText("");
+        showVersion();
         // In case the system delivered the tag by (re)creating this activity.
         handleTagIntent(getIntent());
+    }
+
+    /**
+     * Show the app version in the footer (best effort).
+     */
+    private void showVersion() {
+        TextView version = findViewById(R.id.textViewZorivTotalVersion);
+        if (version == null) {
+            return;
+        }
+        try {
+            String name = getPackageManager()
+                    .getPackageInfo(getPackageName(), 0).versionName;
+            version.setText(getString(R.string.zoriv_total_version, name));
+        } catch (Exception e) {
+            version.setText("");
+        }
     }
 
     /**

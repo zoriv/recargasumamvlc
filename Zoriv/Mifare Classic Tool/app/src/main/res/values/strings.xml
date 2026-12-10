@@ -303,6 +303,7 @@
     <string name="zoriv_total_registered">Registrados: %1$d</string>
     <string name="zoriv_total_uid">UID: %1$s</string>
     <string name="zoriv_total_time">Leído: %1$s</string>
+    <string name="zoriv_total_version">Zoriv %1$s</string>
     <string name="zoriv_zone_all">Todas las zonas (A·B·C·D)</string>
     <string name="zoriv_zone_unknown">sin identificar (%1$d claves SUMA)</string>
     <string name="zoriv_zone_pending">no identificada</string>
