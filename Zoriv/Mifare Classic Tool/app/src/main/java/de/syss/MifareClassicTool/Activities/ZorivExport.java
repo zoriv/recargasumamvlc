@@ -22,9 +22,12 @@ import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.nfc.NfcAdapter;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
 import android.util.Log;
 import android.util.SparseArray;
 import android.view.WindowManager;
@@ -176,6 +179,7 @@ public class ZorivExport extends BasicActivity {
                     mCopy.setEnabled(true);
                     mSave.setEnabled(true);
                     mStatus.setText(R.string.zoriv_export_done);
+                    buzz();
                 });
             } catch (Exception e) {
                 Log.e(LOG_TAG, "Reading card failed", e);
@@ -306,6 +310,26 @@ public class ZorivExport extends BasicActivity {
             sb.append(b, i, Math.min(i + 2, b.length()));
         }
         return sb.toString();
+    }
+
+    /**
+     * Short haptic feedback to confirm a successful read.
+     */
+    private void buzz() {
+        try {
+            Vibrator v = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
+            if (v == null || !v.hasVibrator()) {
+                return;
+            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                v.vibrate(VibrationEffect.createOneShot(
+                        60, VibrationEffect.DEFAULT_AMPLITUDE));
+            } else {
+                v.vibrate(60);
+            }
+        } catch (Exception ignored) {
+            // Vibration is optional; never let it break a read.
+        }
     }
 
     /**
