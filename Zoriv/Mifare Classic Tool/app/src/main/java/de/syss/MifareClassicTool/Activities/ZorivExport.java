@@ -226,6 +226,10 @@ public class ZorivExport extends BasicActivity {
             int lastSector) {
         StringBuilder sb = new StringBuilder();
         sb.append("Zoriv - volcado SUMA\n");
+        String appVersion = appVersion();
+        if (appVersion != null) {
+            sb.append("App: Zoriv ").append(appVersion).append('\n');
+        }
         if (uid != null) {
             sb.append("UID: ").append(Common.bytes2Hex(uid).toUpperCase())
                     .append('\n');
@@ -250,6 +254,19 @@ public class ZorivExport extends BasicActivity {
             }
         }
         return sb.toString().trim();
+    }
+
+    /**
+     * The app version name, or null if it cannot be read.
+     * @return The version name, or null.
+     */
+    private String appVersion() {
+        try {
+            return getPackageManager()
+                    .getPackageInfo(getPackageName(), 0).versionName;
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     /**
