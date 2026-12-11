@@ -91,6 +91,7 @@ public class ZorivTotalTrips extends BasicActivity {
     private TextView mTime;
     private TextView mRaw;
     private Button mCopy;
+    private Button mShare;
     private String mSummary = "";
     private boolean mBusy = false;
 
@@ -110,6 +111,8 @@ public class ZorivTotalTrips extends BasicActivity {
         mRaw = findViewById(R.id.textViewZorivTotalRaw);
         mCopy = findViewById(R.id.buttonZorivTotalCopy);
         mCopy.setOnClickListener(v -> copySummary());
+        mShare = findViewById(R.id.buttonZorivTotalShare);
+        mShare.setOnClickListener(v -> shareSummary());
         mStatus.setText(R.string.zoriv_total_waiting);
         mTotal.setText("—");
         mZone.setText("");
@@ -156,6 +159,20 @@ public class ZorivTotalTrips extends BasicActivity {
             Toast.makeText(this, R.string.zoriv_total_copied,
                     Toast.LENGTH_SHORT).show();
         }
+    }
+
+    /**
+     * Share the last read summary through the Android share sheet.
+     */
+    private void shareSummary() {
+        if (mSummary.isEmpty()) {
+            return;
+        }
+        Intent send = new Intent(Intent.ACTION_SEND);
+        send.setType("text/plain");
+        send.putExtra(Intent.EXTRA_TEXT, mSummary);
+        startActivity(Intent.createChooser(send,
+                getString(R.string.zoriv_total_share)));
     }
 
     /**
@@ -283,6 +300,7 @@ public class ZorivTotalTrips extends BasicActivity {
                             + "UID: " + uidStr + "\n"
                             + "Leído: " + readTime;
                     mCopy.setEnabled(true);
+                    mShare.setEnabled(true);
                     buzz();
                 });
             } catch (Exception e) {
@@ -470,6 +488,7 @@ public class ZorivTotalTrips extends BasicActivity {
             mRaw.setText("");
             mSummary = "";
             mCopy.setEnabled(false);
+            mShare.setEnabled(false);
             mStatus.setText(R.string.zoriv_total_failed);
         });
     }
