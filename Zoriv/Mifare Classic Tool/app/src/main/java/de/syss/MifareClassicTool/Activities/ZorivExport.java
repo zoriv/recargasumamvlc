@@ -165,6 +165,7 @@ public class ZorivExport extends BasicActivity {
                 final String uidStr = (uid != null)
                         ? Common.bytes2Hex(uid).toUpperCase() : "unknown";
                 final int sectorsRead = rawDump.size();
+                final int remaining = remainingTrips(rawDump);
                 final String readTime = new SimpleDateFormat(
                         "yyyy-MM-dd HH:mm", Locale.US).format(new Date());
                 mHandler.post(() -> {
@@ -172,8 +173,13 @@ public class ZorivExport extends BasicActivity {
                     mDumpText = text;
                     mMctLines = mct;
                     mUidStr = uidStr;
-                    mHeader.setText(getString(R.string.zoriv_export_header,
-                            uidStr, sectorsRead, readTime));
+                    String header = getString(R.string.zoriv_export_header,
+                            uidStr, sectorsRead, readTime);
+                    if (remaining >= 0) {
+                        header += "\n" + getString(
+                                R.string.zoriv_export_trips, remaining);
+                    }
+                    mHeader.setText(header);
                     mDump.setText(text);
                     mShare.setEnabled(true);
                     mCopy.setEnabled(true);
@@ -254,6 +260,29 @@ public class ZorivExport extends BasicActivity {
             }
         }
         return sb.toString().trim();
+    }
+
+    /**
+     * Remaining SUMA trips: sector 1, contract block (2nd data block),
+     * byte index 4. Mirrors the logic used in the "Número total" screen.
+     * @param rawDump Sectors read from the card, keyed by sector index.
+     * @return The remaining trips, or -1 if it could not be read.
+     */
+    private int remainingTrips(SparseArray<String[]> rawDump) {
+        String[] sector1 = rawDump.get(1);
+        if (sector1 == null || sector1.length < 2) {
+            return -1;
+        }
+        String contract = sector1[1];
+        if (contract == null || contract.length() != 32
+                || contract.indexOf('-') != -1) {
+            return -1;
+        }
+        try {
+            return Integer.parseInt(contract.substring(8, 10), 16);
+        } catch (NumberFormatException e) {
+            return -1;
+        }
     }
 
     /**
