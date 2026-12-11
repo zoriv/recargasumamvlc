@@ -1,5 +1,10 @@
 Changelog of MifareClassicTool (MCT):
 
+Zoriv 1.5 (fork SUMA / Metrovalencia):
+ * Número total: botón Compartir el resumen y copiar el UID
+   manteniéndolo pulsado.
+ * Datos/Exportar: viajes restantes mostrados en la cabecera.
+
 Zoriv 1.4 (fork SUMA / Metrovalencia):
  * Número total: fecha y hora de la lectura, etiqueta "sin viajes"
    cuando quedan 0, pie con la versión de la app y botón para copiar
