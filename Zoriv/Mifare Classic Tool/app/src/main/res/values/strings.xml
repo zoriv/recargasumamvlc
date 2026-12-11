@@ -307,6 +307,7 @@
     <string name="zoriv_total_copy">Copiar resumen</string>
     <string name="zoriv_total_copied">Resumen copiado</string>
     <string name="zoriv_total_share">Compartir</string>
+    <string name="zoriv_total_uid_copied">UID copiado</string>
     <string name="zoriv_zone_all">Todas las zonas (A·B·C·D)</string>
     <string name="zoriv_zone_unknown">sin identificar (%1$d claves SUMA)</string>
     <string name="zoriv_zone_pending">no identificada</string>

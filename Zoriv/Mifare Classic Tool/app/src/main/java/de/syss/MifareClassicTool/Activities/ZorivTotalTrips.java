@@ -93,6 +93,7 @@ public class ZorivTotalTrips extends BasicActivity {
     private Button mCopy;
     private Button mShare;
     private String mSummary = "";
+    private String mUidValue = "";
     private boolean mBusy = false;
 
     @Override
@@ -107,6 +108,7 @@ public class ZorivTotalTrips extends BasicActivity {
         mZone = findViewById(R.id.textViewZorivTotalZone);
         mRegistered = findViewById(R.id.textViewZorivTotalRegistered);
         mUid = findViewById(R.id.textViewZorivTotalUid);
+        mUid.setOnLongClickListener(v -> copyUid());
         mTime = findViewById(R.id.textViewZorivTotalTime);
         mRaw = findViewById(R.id.textViewZorivTotalRaw);
         mCopy = findViewById(R.id.buttonZorivTotalCopy);
@@ -159,6 +161,25 @@ public class ZorivTotalTrips extends BasicActivity {
             Toast.makeText(this, R.string.zoriv_total_copied,
                     Toast.LENGTH_SHORT).show();
         }
+    }
+
+    /**
+     * Copy just the card UID to the clipboard (long-press on the UID line).
+     * @return true when something was copied.
+     */
+    private boolean copyUid() {
+        if (mUidValue.isEmpty() || mUidValue.equals("—")) {
+            return false;
+        }
+        ClipboardManager cm =
+                (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+        if (cm == null) {
+            return false;
+        }
+        cm.setPrimaryClip(ClipData.newPlainText("Zoriv UID", mUidValue));
+        Toast.makeText(this, R.string.zoriv_total_uid_copied,
+                Toast.LENGTH_SHORT).show();
+        return true;
     }
 
     /**
@@ -285,6 +306,7 @@ public class ZorivTotalTrips extends BasicActivity {
                     mRegistered.setText(getString(
                             R.string.zoriv_total_registered, registered));
                     mUid.setText(getString(R.string.zoriv_total_uid, uidStr));
+                    mUidValue = uidStr;
                     mTime.setText(getString(R.string.zoriv_total_time, readTime));
                     mRaw.setText(raw);
                     // If the balance could not be found, the card is probably
@@ -484,6 +506,7 @@ public class ZorivTotalTrips extends BasicActivity {
             mZone.setText("");
             mRegistered.setText("");
             mUid.setText("");
+            mUidValue = "";
             mTime.setText("");
             mRaw.setText("");
             mSummary = "";
