@@ -332,6 +332,36 @@
         datos y puedes compartirlos o copiarlos.</string>
     <string name="zoriv_total_done_count">Lectura completada · registrados: %1$d</string>
     <string name="zoriv_total_raw_title">Datos SUMA (en bruto, para comprobar)</string>
+    <!-- Zoriv (2026-12-13): "Aplicar" (write a saved dump to a tag) section. -->
+    <string name="action_zoriv_apply">Aplicar</string>
+    <string name="title_activity_zoriv_apply">Aplicar</string>
+    <string name="zoriv_apply_hint">Acerca una tarjeta MIFARE Classic a la parte
+        trasera del teléfono y se le escribe el archivo elegido. Puedes aplicar
+        el mismo archivo a varias tarjetas seguidas.</string>
+    <string name="zoriv_apply_no_file">Ningún archivo elegido</string>
+    <string name="zoriv_apply_choose_first">Elige un archivo para aplicar</string>
+    <string name="zoriv_apply_waiting">Esperando una tarjeta…</string>
+    <string name="zoriv_apply_waiting_default">Esperando una tarjeta (predeterminado)…</string>
+    <string name="zoriv_apply_writing">Escribiendo en la tarjeta…</string>
+    <string name="zoriv_apply_done">Aplicado · %1$d bloques escritos</string>
+    <string name="zoriv_apply_done_partial">Aplicado · %1$d escritos, %2$d omitidos</string>
+    <string name="zoriv_apply_write_failed">No se pudo escribir en la tarjeta.
+        Comprueba que tienes las claves correctas.</string>
+    <string name="zoriv_apply_no_keys">No se encontraron claves para esta tarjeta.
+        Añade más claves en Editar/Añadir fichero de claves.</string>
+    <string name="zoriv_apply_tag_too_small">La tarjeta es demasiado pequeña para
+        este archivo.</string>
+    <string name="zoriv_apply_invalid_dump">El archivo elegido no es un volcado
+        válido.</string>
+    <string name="zoriv_apply_choose_button">Elegir archivo</string>
+    <string name="zoriv_apply_choose_title">Elegir archivo</string>
+    <string name="zoriv_apply_choose_text">Elige el volcado que quieres aplicar a
+        las tarjetas.</string>
+    <string name="zoriv_apply_set_default">Fijar como predeterminado</string>
+    <string name="zoriv_apply_unset_default">Quitar como predeterminado</string>
+    <string name="zoriv_apply_default_set">Archivo fijado como predeterminado</string>
+    <string name="zoriv_apply_default_cleared">Predeterminado quitado</string>
+    <string name="zoriv_apply_count">Tarjetas aplicadas en esta sesión: %1$d</string>
     <!-- Zoriv (2026-12-03): sector picker in Read Tag. -->
     <string name="read_sector_dialog_title">Sectores de la tarjeta</string>
     <string name="read_sector_item">Sector %1$d — %2$s</string>
