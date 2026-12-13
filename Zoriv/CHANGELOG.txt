@@ -1,5 +1,11 @@
 Changelog of MifareClassicTool (MCT):
 
+Zoriv 1.9 (fork SUMA / Metrovalencia):
+ * Menú principal con estilo "Metro" (tipo Windows Phone): cada
+   sección es un cuadrado plano de un color distinto (rojo, verde,
+   azul, morado, naranja, turquesa, magenta), sin esquinas
+   redondeadas, con el icono y el texto abajo a la izquierda.
+
 Zoriv 1.8 (fork SUMA / Metrovalencia):
  * Lavado de cara visual (10 estilos): tarjeta del número con
    degradado, chip de zona con degradado, botones con degradado y
