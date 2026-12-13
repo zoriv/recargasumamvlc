@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Zoriv (2026-12-13): Metro tile - magenta. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle"><solid android:color="#A80059" /></shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle"><solid android:color="#D80073" /></shape>
+    </item>
+</selector>
