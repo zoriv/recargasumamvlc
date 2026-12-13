@@ -1,5 +1,11 @@
 Changelog of MifareClassicTool (MCT):
 
+Zoriv 2.1 (fork SUMA / Metrovalencia):
+ * Remate del estilo Metro: la pantalla de lectura automática
+   estrena franja de acento y estado en mayúsculas, y se eliminan
+   los recursos gráficos del estilo oscuro anterior que ya no se
+   usaban.
+
 Zoriv 2.0 (fork SUMA / Metrovalencia):
  * Estilo "Metro" también dentro de la app. Número total y
    Datos/Exportar pasan a bloques planos sin esquinas redondeadas,
