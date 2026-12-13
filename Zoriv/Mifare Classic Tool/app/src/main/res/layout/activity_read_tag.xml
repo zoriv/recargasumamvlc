@@ -26,6 +26,14 @@
     android:layout_height="match_parent"
     tools:context="Activities.ReadTag" >
 
+    <!-- Zoriv (2026-12-13): franja de acento Metro (rojo, "Leer etiqueta"). -->
+    <View
+        android:id="@+id/viewZorivReadAccent"
+        android:layout_width="match_parent"
+        android:layout_height="6dp"
+        android:layout_alignParentTop="true"
+        android:background="#E3350D" />
+
     <ProgressBar
         android:id="@+id/progressBarReadTag"
         style="?android:attr/progressBarStyleLarge"

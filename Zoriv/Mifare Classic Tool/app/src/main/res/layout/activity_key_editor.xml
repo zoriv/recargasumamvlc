@@ -33,12 +33,20 @@
         android:layout_width="0dip"
         android:layout_height="0dip" />
 
+    <!-- Zoriv (2026-12-13): franja de acento Metro (morado, "Editar/analizar claves"). -->
+    <View
+        android:id="@+id/viewZorivKeyAccent"
+        android:layout_width="match_parent"
+        android:layout_height="6dp"
+        android:layout_alignParentTop="true"
+        android:background="#AA00FF" />
+
     <ScrollView
         android:id="@+id/scrollViewKeyEditor"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentLeft="true"
-        android:layout_alignParentTop="true" >
+        android:layout_below="@id/viewZorivKeyAccent" >
 
         <EditText
             android:id="@+id/editTextKeyEditorKeys"

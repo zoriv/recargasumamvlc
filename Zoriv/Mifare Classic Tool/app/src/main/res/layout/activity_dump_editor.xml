@@ -33,6 +33,14 @@
         android:focusable="true"
         android:focusableInTouchMode="true" />
 
+    <!-- Zoriv (2026-12-13): franja de acento Metro (azul, "Editar/analizar dumpeo"). -->
+    <View
+        android:id="@+id/viewZorivDumpAccent"
+        android:layout_width="match_parent"
+        android:layout_height="6dp"
+        android:layout_alignParentTop="true"
+        android:background="#1BA1E2" />
+
     <LinearLayout
         android:id="@+id/linearLayoutDumpEditorCaption"
         android:layout_width="match_parent"
@@ -67,7 +75,7 @@
             android:layout_above="@+id/linearLayoutDumpEditorCaption"
             android:layout_alignParentLeft="true"
             android:layout_alignParentRight="true"
-            android:layout_alignParentTop="true" >
+            android:layout_below="@id/viewZorivDumpAccent" >
 
         <LinearLayout
             android:id="@+id/linearLayoutDumpEditor"
