@@ -29,23 +29,37 @@
             android:contentDescription="@string/title_activity_zoriv_total_trips"
             android:src="@drawable/zoriv_ic_read" />
 
-        <TextView
-            android:id="@+id/textViewZorivTotalValue"
+        <LinearLayout
+            android:id="@+id/containerZorivTotalCard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center"
-            android:textSize="64sp"
-            android:textStyle="bold"
-            android:textColor="#BDBDBD"
-            android:text="—" />
+            android:orientation="vertical"
+            android:background="@drawable/zoriv_number_card"
+            android:paddingTop="24dp"
+            android:paddingBottom="24dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
 
-        <TextView
-            android:id="@+id/textViewZorivTotalLabel"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:textSize="16sp"
-            android:text="@string/zoriv_total_label" />
+            <TextView
+                android:id="@+id/textViewZorivTotalValue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textSize="72sp"
+                android:textStyle="bold"
+                android:textColor="#BDBDBD"
+                android:text="—" />
+
+            <TextView
+                android:id="@+id/textViewZorivTotalLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textSize="16sp"
+                android:textColor="#9E9E9E"
+                android:text="@string/zoriv_total_label" />
+
+        </LinearLayout>
 
         <TextView
             android:id="@+id/textViewZorivTotalZone"
