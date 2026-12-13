@@ -17,58 +17,45 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:padding="24dp">
-
-        <ImageView
-            android:layout_width="88dp"
-            android:layout_height="88dp"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="12dp"
-            android:padding="12dp"
-            android:background="@drawable/zoriv_icon_halo"
-            android:contentDescription="@string/title_activity_zoriv_total_trips"
-            android:src="@drawable/zoriv_ic_read" />
+        android:paddingTop="0dp"
+        android:paddingBottom="20dp">
 
         <View
-            android:layout_width="120dp"
-            android:layout_height="2dp"
-            android:layout_marginBottom="20dp"
-            android:background="@drawable/zoriv_divider" />
+            android:layout_width="match_parent"
+            android:layout_height="6dp"
+            android:background="#00ABA9" />
 
         <LinearLayout
             android:id="@+id/containerZorivTotalCard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="@drawable/zoriv_number_card"
-            android:paddingTop="24dp"
-            android:paddingBottom="24dp"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp">
-
-            <TextView
-                android:id="@+id/textViewZorivTotalValue"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:textSize="76sp"
-                android:textStyle="bold"
-                android:letterSpacing="0.02"
-                android:textColor="#E0E0E0"
-                android:text="—" />
+            android:background="@drawable/zoriv_metro_panel"
+            android:layout_marginTop="2dp"
+            android:paddingTop="22dp"
+            android:paddingBottom="22dp"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp">
 
             <TextView
                 android:id="@+id/textViewZorivTotalLabel"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:gravity="center"
                 android:textSize="13sp"
                 android:textAllCaps="true"
-                android:letterSpacing="0.18"
-                android:textColor="#8A8A8A"
+                android:letterSpacing="0.2"
+                android:textColor="#00ABA9"
                 android:text="@string/zoriv_total_label" />
+
+            <TextView
+                android:id="@+id/textViewZorivTotalValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textSize="88sp"
+                android:textColor="#FFFFFF"
+                android:text="—" />
 
         </LinearLayout>
 
@@ -76,43 +63,45 @@
             android:id="@+id/textViewZorivTotalZone"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="16dp"
-            android:background="@drawable/zoriv_chip"
-            android:paddingStart="18dp"
-            android:paddingEnd="18dp"
-            android:paddingTop="7dp"
-            android:paddingBottom="7dp"
-            android:gravity="center"
-            android:textSize="18sp"
-            android:textStyle="bold"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/zoriv_metro_teal"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:textSize="15sp"
+            android:textAllCaps="true"
+            android:letterSpacing="0.08"
             android:textColor="#FFFFFF" />
 
         <LinearLayout
             android:id="@+id/containerZorivTotalInfo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="12dp"
             android:orientation="vertical"
-            android:background="@drawable/zoriv_info_card"
-            android:padding="14dp"
+            android:background="@drawable/zoriv_metro_panel_teal"
+            android:paddingStart="18dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="16dp"
             android:visibility="gone">
 
             <TextView
                 android:id="@+id/textViewZorivTotalRegistered"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center"
-                android:textSize="16sp"
-                android:textColor="#BDBDBD" />
+                android:textSize="15sp"
+                android:textColor="#D6D6D6" />
 
             <TextView
                 android:id="@+id/textViewZorivTotalUid"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:gravity="center"
                 android:textSize="13sp"
+                android:fontFamily="monospace"
                 android:textColor="#9E9E9E" />
 
             <TextView
@@ -120,7 +109,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:gravity="center"
                 android:textSize="13sp"
                 android:textColor="#9E9E9E" />
 
@@ -128,55 +116,56 @@
 
         <ProgressBar
             android:id="@+id/progressZorivTotal"
-            style="?android:attr/progressBarStyle"
-            android:layout_width="wrap_content"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:indeterminate="true"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:visibility="gone" />
 
         <TextView
             android:id="@+id/textViewZorivTotalStatus"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
             android:layout_marginTop="16dp"
-            android:background="@drawable/zoriv_status_pill"
-            android:paddingStart="18dp"
-            android:paddingEnd="18dp"
-            android:paddingTop="8dp"
-            android:paddingBottom="8dp"
-            android:gravity="center"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
             android:textSize="15sp"
             android:textStyle="bold"
+            android:textAllCaps="true"
+            android:letterSpacing="0.05"
+            android:textColor="#00ABA9"
             android:text="@string/zoriv_total_waiting" />
 
         <LinearLayout
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="14dp"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
             android:orientation="horizontal">
 
             <Button
                 android:id="@+id/buttonZorivTotalCopy"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="6dp"
-                android:background="@drawable/zoriv_button"
+                android:layout_weight="0.5"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/zoriv_metro_teal"
                 android:textColor="#FFFFFF"
-                android:paddingStart="20dp"
-                android:paddingEnd="20dp"
+                android:textAllCaps="true"
                 android:enabled="false"
                 android:text="@string/zoriv_total_copy" />
 
             <Button
                 android:id="@+id/buttonZorivTotalShare"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="6dp"
-                android:background="@drawable/zoriv_button"
+                android:layout_weight="0.5"
+                android:layout_marginStart="4dp"
+                android:background="@drawable/zoriv_metro_teal"
                 android:textColor="#FFFFFF"
-                android:paddingStart="20dp"
-                android:paddingEnd="20dp"
+                android:textAllCaps="true"
                 android:enabled="false"
                 android:text="@string/zoriv_total_share" />
 
@@ -187,20 +176,19 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:orientation="vertical"
-            android:background="@drawable/zoriv_dump_card"
-            android:paddingStart="16dp"
-            android:paddingEnd="14dp"
-            android:paddingTop="12dp"
-            android:paddingBottom="12dp">
+            android:background="@drawable/zoriv_metro_panel_teal"
+            android:paddingStart="18dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="14dp"
+            android:paddingBottom="14dp">
 
             <TextView
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:gravity="center"
                 android:textSize="11sp"
                 android:textAllCaps="true"
-                android:letterSpacing="0.12"
-                android:textColor="#8A8A8A"
+                android:letterSpacing="0.14"
+                android:textColor="#00ABA9"
                 android:text="@string/zoriv_total_raw_title" />
 
             <TextView
@@ -208,7 +196,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:gravity="center"
                 android:fontFamily="monospace"
                 android:textSize="12sp"
                 android:textColor="#CCCCCC" />
@@ -219,22 +206,18 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
-            android:gravity="center"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
             android:textSize="14sp"
             android:text="@string/zoriv_total_hint" />
-
-        <View
-            android:layout_width="80dp"
-            android:layout_height="1dp"
-            android:layout_marginTop="20dp"
-            android:background="@drawable/zoriv_divider" />
 
         <TextView
             android:id="@+id/textViewZorivTotalVersion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:gravity="center"
+            android:layout_marginTop="18dp"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
             android:textSize="10sp"
             android:textAllCaps="true"
             android:letterSpacing="0.15"

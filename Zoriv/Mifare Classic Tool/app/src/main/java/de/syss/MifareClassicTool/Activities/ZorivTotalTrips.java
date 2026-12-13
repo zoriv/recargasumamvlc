@@ -312,7 +312,7 @@ public class ZorivTotalTrips extends BasicActivity {
                     mTotal.setText(remaining >= 0
                             ? String.valueOf(remaining) : "—");
                     // Neutral grey, no colour coding (clean / "IA" style).
-                    mTotal.setTextColor(0xFFBDBDBD);
+                    mTotal.setTextColor(0xFFFFFFFF);
                     int labelRes;
                     if (remaining == 0) {
                         labelRes = R.string.zoriv_total_label_none;
@@ -527,7 +527,7 @@ public class ZorivTotalTrips extends BasicActivity {
             mBusy = false;
             mProgress.setVisibility(View.GONE);
             mTotal.setText("—");
-            mTotal.setTextColor(0xFFBDBDBD);
+            mTotal.setTextColor(0xFFFFFFFF);
             mZone.setText("");
             mZone.setVisibility(View.GONE);
             findViewById(R.id.containerZorivTotalInfo).setVisibility(View.GONE);
