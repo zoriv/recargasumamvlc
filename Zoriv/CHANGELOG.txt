@@ -1,5 +1,11 @@
 Changelog of MifareClassicTool (MCT):
 
+Zoriv 1.7 (fork SUMA / Metrovalencia):
+ * Número total: registrados, UID y hora agrupados en una tarjeta de
+   info; botones Copiar/Compartir con estilo redondeado.
+ * Datos/Exportar: volcado dentro de una tarjeta, cabecera (UID y
+   datos) en tarjeta y botones con el mismo estilo redondeado.
+
 Zoriv 1.6 (fork SUMA / Metrovalencia):
  * Número total: lavado de cara. Los viajes se muestran dentro de una
    tarjeta redondeada, la zona aparece como "chip" con estilo, hay un
