@@ -1,5 +1,12 @@
 Changelog of MifareClassicTool (MCT):
 
+Zoriv 2.2 (fork SUMA / Metrovalencia):
+ * Acento Metro también en las pantallas heredadas de MCT: cada una
+   estrena una franja de color arriba a juego con su tile del menú
+   (Leer etiqueta en rojo, Escribir etiqueta en verde, Editar/
+   analizar dumpeo en azul, Editar/analizar archivo de claves en
+   morado).
+
 Zoriv 2.1 (fork SUMA / Metrovalencia):
  * Remate del estilo Metro: la pantalla de lectura automática
    estrena franja de acento y estado en mayúsculas, y se eliminan
