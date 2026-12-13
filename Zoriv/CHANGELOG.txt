@@ -1,5 +1,12 @@
 Changelog of MifareClassicTool (MCT):
 
+Zoriv 2.0 (fork SUMA / Metrovalencia):
+ * Estilo "Metro" también dentro de la app. Número total y
+   Datos/Exportar pasan a bloques planos sin esquinas redondeadas,
+   texto alineado a la izquierda y acentos de color a juego con su
+   tile del menú (Número total en turquesa, Datos/Exportar en
+   magenta). El número de viajes ahora en blanco.
+
 Zoriv 1.9 (fork SUMA / Metrovalencia):
  * Menú principal con estilo "Metro" (tipo Windows Phone): cada
    sección es un cuadrado plano de un color distinto (rojo, verde,
