@@ -31,7 +31,9 @@ import android.os.Vibrator;
 import android.util.Log;
 import android.util.SparseArray;
 import android.view.WindowManager;
+import android.view.View;
 import android.widget.Button;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -92,6 +94,7 @@ public class ZorivTotalTrips extends BasicActivity {
     private TextView mRaw;
     private Button mCopy;
     private Button mShare;
+    private ProgressBar mProgress;
     private String mSummary = "";
     private String mUidValue = "";
     private boolean mBusy = false;
@@ -115,6 +118,7 @@ public class ZorivTotalTrips extends BasicActivity {
         mCopy.setOnClickListener(v -> copySummary());
         mShare = findViewById(R.id.buttonZorivTotalShare);
         mShare.setOnClickListener(v -> shareSummary());
+        mProgress = findViewById(R.id.progressZorivTotal);
         mStatus.setText(R.string.zoriv_total_waiting);
         mTotal.setText("—");
         mZone.setText("");
@@ -249,6 +253,7 @@ public class ZorivTotalTrips extends BasicActivity {
             return;
         }
         mBusy = true;
+        mProgress.setVisibility(View.VISIBLE);
         mStatus.setText(R.string.zoriv_total_reading);
         new Thread(() -> {
             try {
@@ -289,6 +294,7 @@ public class ZorivTotalTrips extends BasicActivity {
                         "yyyy-MM-dd HH:mm", Locale.US).format(new Date());
                 mHandler.post(() -> {
                     mBusy = false;
+                    mProgress.setVisibility(View.GONE);
                     mTotal.setText(remaining >= 0
                             ? String.valueOf(remaining) : "—");
                     // Neutral grey, no colour coding (clean / "IA" style).
@@ -501,6 +507,7 @@ public class ZorivTotalTrips extends BasicActivity {
         }
         mHandler.post(() -> {
             mBusy = false;
+            mProgress.setVisibility(View.GONE);
             mTotal.setText("—");
             mTotal.setTextColor(0xFFBDBDBD);
             mZone.setText("");
