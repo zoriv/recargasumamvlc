@@ -132,6 +132,19 @@ public class ZorivTotalTrips extends BasicActivity {
     }
 
     /**
+     * Small fade-and-rise animation for the result card on a fresh read.
+     */
+    private void animateResult() {
+        View card = findViewById(R.id.containerZorivTotalCard);
+        if (card == null) {
+            return;
+        }
+        card.setAlpha(0f);
+        card.setTranslationY(24f);
+        card.animate().alpha(1f).translationY(0f).setDuration(350).start();
+    }
+
+    /**
      * Short haptic feedback to confirm a successful read.
      */
     private void buzz() {
@@ -329,6 +342,7 @@ public class ZorivTotalTrips extends BasicActivity {
                             + "Leído: " + readTime;
                     mCopy.setEnabled(true);
                     mShare.setEnabled(true);
+                    animateResult();
                     buzz();
                 });
             } catch (Exception e) {
