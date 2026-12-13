@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src="./Fotos/portada.png" width="100%" alt="Zoriv">
-
 # Guía SUMA
 
 Metrovalencia · Zona AB · Android
@@ -9,8 +7,7 @@ Metrovalencia · Zona AB · Android
 ![Android](https://img.shields.io/badge/Android-111111?style=flat-square&logo=android&logoColor=white)
 ![Estado](https://img.shields.io/badge/En_desarrollo-111111?style=flat-square)
 ![Zona](https://img.shields.io/badge/Zona_AB-111111?style=flat-square)
-
-<img src="./Fotos/linea.gif" width="100%">
+![Versión](https://img.shields.io/badge/v1.8--zoriv-111111?style=flat-square)
 
 [Interfaz](#interfaz) · [Tutorial](#tutorial) · [Anexo](#anexo)
 
@@ -24,9 +21,13 @@ Metrovalencia · Zona AB · Android
 
 <sub>ZORIV / ANDROID</sub>
 
-### Coming soon
+**Zoriv** lee tarjetas SUMA de Metrovalencia por NFC y muestra, de un vistazo,
+los **viajes restantes** y la **zona** de la tarjeta. Sin pantallas de claves:
+acerca la tarjeta y listo. Interfaz oscura, tarjetas redondeadas y acentos
+en blanco.
 
-<img src="./Fotos/interfaz.webp" width="320" alt="Interfaz de Zoriv">
+- **Número total** — viajes restantes, zona, UID y hora de lectura.
+- **Datos / Exportar** — volcado completo de la tarjeta, copiar, compartir o guardar.
 
 <sub>Aplicación actualmente en desarrollo.</sub>
 
@@ -152,27 +153,15 @@ Puedes usar otros archivos bajo tu propio riesgo <br>
 </p>
 
 <p align="center">
-  <img width="439" height="949" alt="image" src="https://github.com/user-attachments/assets/df05de45-1b82-4fd4-b566-be55cf7b9bf4" />
-</p>
-
-<p align="center">
   <img width="448" height="525" alt="image" src="https://github.com/user-attachments/assets/eb43a2b4-4fb4-4eef-87ce-478a3d749938" />
 </p>
 
 
 </details>
 
-
-
-
-
 ---
 
 <div align="center">
-
-<img src="./Fotos/linea.gif" width="100%">
-
-<img src="./Fotos/logo.png" width="90" alt="Zoriv">
 
 **ZORIV**
 
@@ -181,4 +170,3 @@ Puedes usar otros archivos bajo tu propio riesgo <br>
 [Volver arriba](#guía-suma)
 
 </div>
-
