@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Zoriv (2026-12-13): panel plano Metro con franja magenta a la izquierda. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle"><solid android:color="#141414" /></shape>
+    </item>
+    <item android:width="5dp" android:gravity="start">
+        <shape android:shape="rectangle"><solid android:color="#D80073" /></shape>
+    </item>
+</layer-list>
