@@ -11,14 +11,22 @@
 -->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:padding="24dp">
+    android:layout_height="match_parent">
+
+    <View
+        android:id="@+id/viewZorivAutoAccent"
+        android:layout_width="match_parent"
+        android:layout_height="6dp"
+        android:layout_alignParentTop="true"
+        android:background="#E3350D" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_centerInParent="true"
         android:gravity="center_horizontal"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
         android:orientation="vertical">
 
         <ImageView
@@ -35,6 +43,8 @@
             android:gravity="center"
             android:textSize="20sp"
             android:textStyle="bold"
+            android:textAllCaps="true"
+            android:letterSpacing="0.05"
             android:text="@string/zoriv_auto_waiting" />
 
         <TextView
