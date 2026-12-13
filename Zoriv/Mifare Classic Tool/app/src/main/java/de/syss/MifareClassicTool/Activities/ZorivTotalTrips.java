@@ -324,6 +324,8 @@ public class ZorivTotalTrips extends BasicActivity {
                     mLabel.setText(labelRes);
                     mZone.setText(getString(R.string.zoriv_total_zone, zone));
                     mZone.setVisibility(View.VISIBLE);
+                    findViewById(R.id.containerZorivTotalInfo)
+                            .setVisibility(View.VISIBLE);
                     mRegistered.setText(getString(
                             R.string.zoriv_total_registered, registered));
                     mUid.setText(getString(R.string.zoriv_total_uid, uidStr));
@@ -528,6 +530,7 @@ public class ZorivTotalTrips extends BasicActivity {
             mTotal.setTextColor(0xFFBDBDBD);
             mZone.setText("");
             mZone.setVisibility(View.GONE);
+            findViewById(R.id.containerZorivTotalInfo).setVisibility(View.GONE);
             mRegistered.setText("");
             mUid.setText("");
             mUidValue = "";
