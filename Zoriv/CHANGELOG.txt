@@ -1,5 +1,12 @@
 Changelog of MifareClassicTool (MCT):
 
+Zoriv 1.6 (fork SUMA / Metrovalencia):
+ * Número total: lavado de cara. Los viajes se muestran dentro de una
+   tarjeta redondeada, la zona aparece como "chip" con estilo, hay un
+   indicador de carga mientras lee y los resultados aparecen con una
+   animación suave.
+ * Datos/Exportar: indicador de carga mientras lee la tarjeta.
+
 Zoriv 1.5 (fork SUMA / Metrovalencia):
  * Número total: botón Compartir el resumen y copiar el UID
    manteniéndolo pulsado.
