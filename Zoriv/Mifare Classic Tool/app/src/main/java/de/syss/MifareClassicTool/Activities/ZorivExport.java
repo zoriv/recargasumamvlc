@@ -30,8 +30,10 @@ import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.util.Log;
 import android.util.SparseArray;
+import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -67,6 +69,7 @@ public class ZorivExport extends BasicActivity {
     private TextView mStatus;
     private TextView mHeader;
     private TextView mDump;
+    private ProgressBar mProgress;
     private Button mShare;
     private Button mCopy;
     private Button mSave;
@@ -84,6 +87,7 @@ public class ZorivExport extends BasicActivity {
         mStatus = findViewById(R.id.textViewZorivExportStatus);
         mHeader = findViewById(R.id.textViewZorivExportHeader);
         mDump = findViewById(R.id.textViewZorivExportDump);
+        mProgress = findViewById(R.id.progressZorivExport);
         mShare = findViewById(R.id.buttonZorivExportShare);
         mCopy = findViewById(R.id.buttonZorivExportCopy);
         mSave = findViewById(R.id.buttonZorivExportSave);
@@ -130,6 +134,7 @@ public class ZorivExport extends BasicActivity {
             return;
         }
         mBusy = true;
+        mProgress.setVisibility(View.VISIBLE);
         mStatus.setText(R.string.zoriv_export_reading);
         new Thread(() -> {
             try {
@@ -170,6 +175,7 @@ public class ZorivExport extends BasicActivity {
                         "yyyy-MM-dd HH:mm", Locale.US).format(new Date());
                 mHandler.post(() -> {
                     mBusy = false;
+                    mProgress.setVisibility(View.GONE);
                     mDumpText = text;
                     mMctLines = mct;
                     mUidStr = uidStr;
@@ -465,6 +471,7 @@ public class ZorivExport extends BasicActivity {
         }
         mHandler.post(() -> {
             mBusy = false;
+            mProgress.setVisibility(View.GONE);
             mHeader.setText("");
             mStatus.setText(R.string.zoriv_export_failed);
         });
