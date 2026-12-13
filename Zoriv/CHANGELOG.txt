@@ -1,5 +1,15 @@
 Changelog of MifareClassicTool (MCT):
 
+Zoriv 1.8 (fork SUMA / Metrovalencia):
+ * Lavado de cara visual (10 estilos): tarjeta del número con
+   degradado, chip de zona con degradado, botones con degradado y
+   esquinas más redondeadas, estado dentro de una "píldora", halo
+   circular detrás del icono de lectura, separadores finos que se
+   desvanecen, tarjeta de volcado con franja de acento lateral,
+   tipografía del número y la etiqueta refinada (mayúsculas con
+   espaciado) y los datos en bruto agrupados en su propia tarjeta.
+ * README: portada y galería propia simplificadas (texto + insignias).
+
 Zoriv 1.7 (fork SUMA / Metrovalencia):
  * Número total: registrados, UID y hora agrupados en una tarjeta de
    info; botones Copiar/Compartir con estilo redondeado.
