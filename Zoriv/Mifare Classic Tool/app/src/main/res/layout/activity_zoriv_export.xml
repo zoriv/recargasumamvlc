@@ -37,11 +37,14 @@
         android:id="@+id/textViewZorivExportHeader"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/zoriv_info_card"
+        android:padding="12dp"
         android:gravity="center"
         android:textSize="13sp"
         android:textStyle="bold"
-        android:textColor="#BDBDBD" />
+        android:textColor="#BDBDBD"
+        android:visibility="gone" />
 
     <ProgressBar
         android:id="@+id/progressZorivExport"

@@ -186,6 +186,7 @@ public class ZorivExport extends BasicActivity {
                                 R.string.zoriv_export_trips, remaining);
                     }
                     mHeader.setText(header);
+                    mHeader.setVisibility(View.VISIBLE);
                     mDump.setText(text);
                     mShare.setEnabled(true);
                     mCopy.setEnabled(true);
@@ -473,6 +474,7 @@ public class ZorivExport extends BasicActivity {
             mBusy = false;
             mProgress.setVisibility(View.GONE);
             mHeader.setText("");
+            mHeader.setVisibility(View.GONE);
             mStatus.setText(R.string.zoriv_export_failed);
         });
     }
