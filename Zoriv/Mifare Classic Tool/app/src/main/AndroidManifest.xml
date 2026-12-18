@@ -181,6 +181,14 @@
             android:icon="@drawable/zoriv_ic_dump"
             android:label="@string/title_activity_zoriv_export" >
         </activity>
+        <!-- Zoriv (2026-12-13): "Aplicar" (write saved dump) screen. -->
+        <activity
+            android:name=".Activities.ZorivApply"
+            android:configChanges="orientation|screenSize"
+            android:launchMode="singleTop"
+            android:icon="@drawable/zoriv_ic_write"
+            android:label="@string/title_activity_zoriv_apply" >
+        </activity>
         <activity
             android:name=".Activities.ValueBlockTool"
             android:configChanges="orientation|screenSize"

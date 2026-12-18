@@ -332,6 +332,33 @@
         datos y puedes compartirlos o copiarlos.</string>
     <string name="zoriv_total_done_count">Lectura completada · registrados: %1$d</string>
     <string name="zoriv_total_raw_title">Datos SUMA (en bruto, para comprobar)</string>
+    <!-- Zoriv (2026-12-13): "Aplicar" (write a saved dump to a tag) section. -->
+    <string name="action_zoriv_apply">Analizar</string>
+    <string name="title_activity_zoriv_apply">Analizar archivo</string>
+    <string name="zoriv_apply_hint">Elige un archivo .mct y la app te muestra qué
+        zona y viajes contiene. Acerca una tarjeta para compararla con el
+        archivo. No se escribe nada en la tarjeta: solo lectura.</string>
+    <string name="zoriv_apply_no_file">Ningún archivo elegido</string>
+    <string name="zoriv_apply_choose_first">Elige un archivo para analizar</string>
+    <string name="zoriv_apply_reading_card">Leyendo la tarjeta…</string>
+    <string name="zoriv_apply_card_failed">No se pudo leer la tarjeta.</string>
+    <string name="zoriv_apply_invalid_dump">El archivo elegido no es un volcado
+        válido.</string>
+    <string name="zoriv_apply_choose_button">Elegir archivo</string>
+    <string name="zoriv_apply_choose_title">Elegir archivo</string>
+    <string name="zoriv_apply_choose_text">Elige el volcado (.mct) que quieres
+        analizar.</string>
+    <string name="zoriv_apply_file_title">Archivo</string>
+    <string name="zoriv_apply_card_title">Tarjeta</string>
+    <string name="zoriv_apply_result_line">Zona: %1$s · Viajes: %2$s · Registros: %3$d</string>
+    <string name="zoriv_apply_result_line_card">Zona: %1$s · Viajes: %2$s</string>
+    <string name="zoriv_apply_compare_same">Coinciden: archivo y tarjeta tienen la
+        misma zona y los mismos viajes.</string>
+    <string name="zoriv_apply_compare_diff">Distintos: la zona o los viajes del
+        archivo y la tarjeta no coinciden.</string>
+    <string name="zoriv_apply_raw_title">Datos del archivo</string>
+    <string name="zoriv_apply_ready">Elige un archivo para analizar</string>
+    <string name="zoriv_apply_waiting">Acerca una tarjeta para comparar</string>
     <!-- Zoriv (2026-12-03): sector picker in Read Tag. -->
     <string name="read_sector_dialog_title">Sectores de la tarjeta</string>
     <string name="read_sector_item">Sector %1$d — %2$s</string>

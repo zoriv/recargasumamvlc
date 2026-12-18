@@ -839,6 +839,17 @@ public class MainMenu extends AppCompatActivity {
     }
 
     /**
+     * Zoriv (2026-12-13): show the "Aplicar" screen ({@link ZorivApply}),
+     * where a chosen (or default) dump file is written to each tapped tag.
+     * @param view The View object that triggered the method.
+     * @see ZorivApply
+     */
+    public void onShowZorivApply(View view) {
+        Intent intent = new Intent(this, ZorivApply.class);
+        startActivity(intent);
+    }
+
+    /**
      * Open a file chooser ({@link FileChooser}). The
      * Activity result will be processed in
      * {@link #onActivityResult(int, int, Intent)}.

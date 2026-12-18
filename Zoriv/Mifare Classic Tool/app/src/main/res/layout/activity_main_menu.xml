@@ -219,11 +219,26 @@
                     android:onClick="onShowZorivExport"
                     android:text="@string/action_zoriv_export" />
 
-                <Space
+                <!-- Zoriv (2026-12-13): "Aplicar" section. -->
+                <Button
+                    android:id="@+id/buttonZorivApply"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_weight="0.5"
-                    android:layout_margin="4dp" />
+                    android:layout_margin="4dp"
+                    android:background="@drawable/zoriv_metro_teal"
+                    android:gravity="bottom|start"
+                    android:paddingTop="30dp"
+                    android:paddingBottom="14dp"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="10dp"
+                    android:drawablePadding="12dp"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp"
+                    android:textAllCaps="false"
+                    android:drawableTop="@drawable/zoriv_ic_dump"
+                    android:onClick="onShowZorivApply"
+                    android:text="@string/action_zoriv_apply" />
 
             </LinearLayout>
 
