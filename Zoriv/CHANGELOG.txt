@@ -1,5 +1,11 @@
 Changelog of MifareClassicTool (MCT):
 
+Zoriv 2.3 (fork SUMA / Metrovalencia):
+ * Nuevo apartado "Analizar" (solo lectura): eliges un archivo .mct y
+   la app te muestra su zona, viajes restantes, registros y los datos
+   en bruto; si acercas una tarjeta, la lee (sin escribir nada) y la
+   compara con el archivo. Mismo estilo Metro (turquesa).
+
 Zoriv 2.2 (fork SUMA / Metrovalencia):
  * Acento Metro también en las pantallas heredadas de MCT: cada una
    estrena una franja de color arriba a juego con su tile del menú
