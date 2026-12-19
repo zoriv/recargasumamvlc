@@ -221,7 +221,10 @@ public class ZorivApply extends BasicActivity {
         // A new file invalidates any earlier card comparison.
         mCardResult.setVisibility(View.GONE);
         mCompare.setVisibility(View.GONE);
-        mStatus.setText(R.string.zoriv_apply_waiting);
+        // If no balance could be found, warn the file is probably not SUMA.
+        mStatus.setText(mFileRemaining >= 0
+                ? R.string.zoriv_apply_waiting
+                : R.string.zoriv_apply_not_suma);
         mFileSummary = "Zoriv · Análisis\n"
                 + "Archivo: " + file.getName() + "\n"
                 + "Zona: " + mFileZone + "\n"
