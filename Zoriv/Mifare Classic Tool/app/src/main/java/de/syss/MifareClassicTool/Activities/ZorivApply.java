@@ -101,6 +101,7 @@ public class ZorivApply extends BasicActivity {
         mCopy.setOnClickListener(v -> copySummary());
         mShare = findViewById(R.id.buttonZorivApplyShare);
         mShare.setOnClickListener(v -> shareSummary());
+        showVersion();
         if (savedInstanceState != null) {
             mDumpPath = savedInstanceState.getString("dump_path", null);
         }
@@ -176,7 +177,8 @@ public class ZorivApply extends BasicActivity {
         mFileName.setText(file.getName());
         mFileResult.setText(getString(R.string.zoriv_apply_file_title) + " · "
                 + getString(R.string.zoriv_apply_result_line,
-                mFileZone, trips, registered));
+                mFileZone, trips, registered)
+                + " · " + getString(R.string.zoriv_apply_sectors, parsed.size()));
         mFileResult.setVisibility(View.VISIBLE);
         mRaw.setText(buildRawReport(parsed));
         mRawContainer.setVisibility(View.VISIBLE);
@@ -292,12 +294,15 @@ public class ZorivApply extends BasicActivity {
                 final String cardZone = zoneLabel(rawDump);
                 final String cardTrips = (cardRemaining >= 0)
                         ? String.valueOf(cardRemaining) : "?";
+                final int cardSectors = rawDump.size();
                 mHandler.post(() -> {
                     mBusy = false;
                     mCardResult.setText(
                             getString(R.string.zoriv_apply_card_title) + " · "
                             + getString(R.string.zoriv_apply_result_line_card,
-                            cardZone, cardTrips));
+                            cardZone, cardTrips)
+                            + " · " + getString(
+                            R.string.zoriv_apply_sectors, cardSectors));
                     mCardResult.setVisibility(View.VISIBLE);
                     boolean same = cardZone.equals(mFileZone)
                             && cardRemaining == mFileRemaining
@@ -321,6 +326,23 @@ public class ZorivApply extends BasicActivity {
                 failCard(reader);
             }
         }).start();
+    }
+
+    /**
+     * Show the app version in the footer (best effort).
+     */
+    private void showVersion() {
+        TextView version = findViewById(R.id.textViewZorivApplyVersion);
+        if (version == null) {
+            return;
+        }
+        try {
+            String name = getPackageManager()
+                    .getPackageInfo(getPackageName(), 0).versionName;
+            version.setText(getString(R.string.zoriv_total_version, name));
+        } catch (Exception e) {
+            version.setText("");
+        }
     }
 
     /**
