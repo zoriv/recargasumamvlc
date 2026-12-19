@@ -359,6 +359,7 @@
     <string name="zoriv_apply_raw_title">Datos del archivo</string>
     <string name="zoriv_apply_ready">Elige un archivo para analizar</string>
     <string name="zoriv_apply_waiting">Acerca una tarjeta para comparar</string>
+    <string name="zoriv_apply_sectors">%1$d sectores</string>
     <!-- Zoriv (2026-12-03): sector picker in Read Tag. -->
     <string name="read_sector_dialog_title">Sectores de la tarjeta</string>
     <string name="read_sector_item">Sector %1$d — %2$s</string>
