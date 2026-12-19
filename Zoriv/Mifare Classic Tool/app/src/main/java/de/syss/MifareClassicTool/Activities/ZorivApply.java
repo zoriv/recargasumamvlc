@@ -23,9 +23,12 @@ import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.nfc.NfcAdapter;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
 import android.util.Log;
 import android.util.SparseArray;
 import android.view.View;
@@ -311,12 +314,33 @@ public class ZorivApply extends BasicActivity {
                             ? R.string.zoriv_apply_compare_same
                             : R.string.zoriv_apply_compare_diff);
                     mStatus.setText(R.string.zoriv_apply_waiting);
+                    buzz();
                 });
             } catch (Exception e) {
                 Log.e(LOG_TAG, "Reading card for comparison failed", e);
                 failCard(reader);
             }
         }).start();
+    }
+
+    /**
+     * Short haptic feedback to confirm a successful card read.
+     */
+    private void buzz() {
+        try {
+            Vibrator v = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
+            if (v == null || !v.hasVibrator()) {
+                return;
+            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                v.vibrate(VibrationEffect.createOneShot(
+                        60, VibrationEffect.DEFAULT_AMPLITUDE));
+            } else {
+                v.vibrate(60);
+            }
+        } catch (Exception ignored) {
+            // Vibration is optional; never let it break a read.
+        }
     }
 
     /** Report a failed card read on the UI thread. */
