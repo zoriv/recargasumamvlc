@@ -148,6 +148,28 @@ public class ZorivApply extends BasicActivity {
         startActivityForResult(intent, FC_CHOOSE_DUMP);
     }
 
+    /**
+     * Clear the screen: forget the chosen file and any card comparison.
+     * @param view The button that triggered the method.
+     */
+    public void onClear(View view) {
+        mDumpPath = null;
+        mFileLoaded = false;
+        mFileRemaining = -1;
+        mFileZone = "";
+        mFileSummary = "";
+        mSummary = "";
+        mPrefs.edit().remove(PREF_LAST).apply();
+        mFileName.setText(R.string.zoriv_apply_no_file);
+        mFileResult.setVisibility(View.GONE);
+        mCardResult.setVisibility(View.GONE);
+        mCompare.setVisibility(View.GONE);
+        mRawContainer.setVisibility(View.GONE);
+        mCopy.setEnabled(false);
+        mShare.setEnabled(false);
+        mStatus.setText(R.string.zoriv_apply_ready);
+    }
+
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);

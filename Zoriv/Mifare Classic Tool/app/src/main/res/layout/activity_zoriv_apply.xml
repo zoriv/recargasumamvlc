@@ -61,6 +61,19 @@
             android:onClick="onChooseDump"
             android:text="@string/zoriv_apply_choose_button" />
 
+        <Button
+            android:id="@+id/buttonZorivApplyClear"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:background="@drawable/zoriv_metro_panel"
+            android:textColor="#FFFFFF"
+            android:textAllCaps="true"
+            android:onClick="onClear"
+            android:text="@string/zoriv_apply_clear" />
+
         <TextView
             android:id="@+id/textViewZorivApplyFile"
             android:layout_width="match_parent"
