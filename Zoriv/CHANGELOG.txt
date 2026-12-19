@@ -1,5 +1,11 @@
 Changelog of MifareClassicTool (MCT):
 
+Zoriv 2.4 (fork SUMA / Metrovalencia):
+ * Analizar: botones Copiar y Compartir el resumen del análisis,
+   vibración corta al leer la tarjeta con éxito, número de sectores
+   del archivo y de la tarjeta en los resultados, y pie con la
+   versión de la app.
+
 Zoriv 2.3 (fork SUMA / Metrovalencia):
  * Nuevo apartado "Analizar" (solo lectura): eliges un archivo .mct y
    la app te muestra su zona, viajes restantes, registros y los datos
