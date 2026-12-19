@@ -113,6 +113,40 @@
             android:visibility="gone" />
 
         <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/buttonZorivApplyCopy"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.5"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/zoriv_metro_teal"
+                android:textColor="#FFFFFF"
+                android:textAllCaps="true"
+                android:enabled="false"
+                android:text="@string/zoriv_total_copy" />
+
+            <Button
+                android:id="@+id/buttonZorivApplyShare"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.5"
+                android:layout_marginStart="4dp"
+                android:background="@drawable/zoriv_metro_teal"
+                android:textColor="#FFFFFF"
+                android:textAllCaps="true"
+                android:enabled="false"
+                android:text="@string/zoriv_total_share" />
+
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/containerZorivApplyRaw"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -145,6 +179,26 @@
                 android:textIsSelectable="true" />
 
         </LinearLayout>
+
+        <View
+            android:layout_width="80dp"
+            android:layout_height="1dp"
+            android:layout_gravity="start"
+            android:layout_marginTop="20dp"
+            android:layout_marginStart="20dp"
+            android:background="#2A2A2A" />
+
+        <TextView
+            android:id="@+id/textViewZorivApplyVersion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:textSize="10sp"
+            android:textAllCaps="true"
+            android:letterSpacing="0.15"
+            android:textColor="#6E6E6E" />
 
     </LinearLayout>
 
