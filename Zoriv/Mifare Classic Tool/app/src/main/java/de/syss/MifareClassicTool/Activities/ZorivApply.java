@@ -22,6 +22,7 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.nfc.NfcAdapter;
 import android.os.Build;
 import android.os.Bundle;
@@ -68,7 +69,11 @@ public class ZorivApply extends BasicActivity {
 
     private static final int FC_CHOOSE_DUMP = 1;
 
+    private static final String PREFS = "zoriv_analyze";
+    private static final String PREF_LAST = "last_dump_path";
+
     private final Handler mHandler = new Handler(Looper.getMainLooper());
+    private SharedPreferences mPrefs;
     private TextView mStatus;
     private TextView mFileName;
     private TextView mFileResult;
@@ -105,8 +110,13 @@ public class ZorivApply extends BasicActivity {
         mShare = findViewById(R.id.buttonZorivApplyShare);
         mShare.setOnClickListener(v -> shareSummary());
         showVersion();
+        mPrefs = getSharedPreferences(PREFS, MODE_PRIVATE);
         if (savedInstanceState != null) {
             mDumpPath = savedInstanceState.getString("dump_path", null);
+        }
+        // Fall back to the last file analysed, so it is ready again on reopen.
+        if (mDumpPath == null) {
+            mDumpPath = mPrefs.getString(PREF_LAST, null);
         }
         if (mDumpPath != null && new File(mDumpPath).exists()) {
             analyseFile(new File(mDumpPath));
@@ -144,6 +154,7 @@ public class ZorivApply extends BasicActivity {
         if (requestCode == FC_CHOOSE_DUMP && resultCode == Activity.RESULT_OK) {
             String path = data.getStringExtra(FileChooser.EXTRA_CHOSEN_FILE);
             if (path != null) {
+                mPrefs.edit().putString(PREF_LAST, path).apply();
                 analyseFile(new File(path));
             }
         }
