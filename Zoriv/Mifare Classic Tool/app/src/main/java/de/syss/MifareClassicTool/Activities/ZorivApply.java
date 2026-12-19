@@ -104,6 +104,7 @@ public class ZorivApply extends BasicActivity {
         mCardResult = findViewById(R.id.textViewZorivApplyCardResult);
         mCompare = findViewById(R.id.textViewZorivApplyCompare);
         mRaw = findViewById(R.id.textViewZorivApplyRaw);
+        mRaw.setOnLongClickListener(v -> copyRaw());
         mRawContainer = findViewById(R.id.containerZorivApplyRaw);
         mCopy = findViewById(R.id.buttonZorivApplyCopy);
         mCopy.setOnClickListener(v -> copySummary());
@@ -249,6 +250,26 @@ public class ZorivApply extends BasicActivity {
             Toast.makeText(this, R.string.zoriv_total_copied,
                     Toast.LENGTH_SHORT).show();
         }
+    }
+
+    /**
+     * Copy the raw file data to the clipboard (long-press on the data panel).
+     * @return true when something was copied.
+     */
+    private boolean copyRaw() {
+        CharSequence raw = mRaw.getText();
+        if (raw == null || raw.length() == 0) {
+            return false;
+        }
+        ClipboardManager cm =
+                (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+        if (cm == null) {
+            return false;
+        }
+        cm.setPrimaryClip(ClipData.newPlainText("Zoriv datos", raw));
+        Toast.makeText(this, R.string.zoriv_total_copied,
+                Toast.LENGTH_SHORT).show();
+        return true;
     }
 
     /**
