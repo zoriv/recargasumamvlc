@@ -1,5 +1,11 @@
 Changelog of MifareClassicTool (MCT):
 
+Zoriv 2.5 (fork SUMA / Metrovalencia):
+ * Analizar: mantiene la pantalla encendida, recuerda el último
+   archivo analizado al reabrir, botón "Limpiar" para reiniciar,
+   aviso cuando el archivo no parece SUMA y copiar los datos en bruto
+   con una pulsación larga.
+
 Zoriv 2.4 (fork SUMA / Metrovalencia):
  * Analizar: botones Copiar y Compartir el resumen del análisis,
    vibración corta al leer la tarjeta con éxito, número de sectores
