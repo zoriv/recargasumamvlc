@@ -18,6 +18,9 @@
 package de.syss.MifareClassicTool.Activities;
 
 import android.app.Activity;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
 import android.content.Intent;
 import android.nfc.NfcAdapter;
 import android.os.Bundle;
@@ -26,7 +29,9 @@ import android.os.Looper;
 import android.util.Log;
 import android.util.SparseArray;
 import android.view.View;
+import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -67,11 +72,15 @@ public class ZorivApply extends BasicActivity {
     private TextView mCompare;
     private TextView mRaw;
     private View mRawContainer;
+    private Button mCopy;
+    private Button mShare;
 
     private String mDumpPath;
     private boolean mFileLoaded = false;
     private int mFileRemaining = -1;
     private String mFileZone = "";
+    private String mFileSummary = "";
+    private String mSummary = "";
     private boolean mBusy = false;
 
     @Override
@@ -85,6 +94,10 @@ public class ZorivApply extends BasicActivity {
         mCompare = findViewById(R.id.textViewZorivApplyCompare);
         mRaw = findViewById(R.id.textViewZorivApplyRaw);
         mRawContainer = findViewById(R.id.containerZorivApplyRaw);
+        mCopy = findViewById(R.id.buttonZorivApplyCopy);
+        mCopy.setOnClickListener(v -> copySummary());
+        mShare = findViewById(R.id.buttonZorivApplyShare);
+        mShare.setOnClickListener(v -> shareSummary());
         if (savedInstanceState != null) {
             mDumpPath = savedInstanceState.getString("dump_path", null);
         }
@@ -143,6 +156,9 @@ public class ZorivApply extends BasicActivity {
             mFileName.setText(file.getName());
             mFileResult.setVisibility(View.GONE);
             mRawContainer.setVisibility(View.GONE);
+            mSummary = "";
+            mCopy.setEnabled(false);
+            mShare.setEnabled(false);
             mStatus.setText(R.string.zoriv_apply_invalid_dump);
             return;
         }
@@ -165,6 +181,44 @@ public class ZorivApply extends BasicActivity {
         mCardResult.setVisibility(View.GONE);
         mCompare.setVisibility(View.GONE);
         mStatus.setText(R.string.zoriv_apply_waiting);
+        mFileSummary = "Zoriv · Análisis\n"
+                + "Archivo: " + file.getName() + "\n"
+                + "Zona: " + mFileZone + "\n"
+                + "Viajes: " + trips + "\n"
+                + "Registros: " + registered;
+        mSummary = mFileSummary;
+        mCopy.setEnabled(true);
+        mShare.setEnabled(true);
+    }
+
+    /**
+     * Copy the current analysis summary to the clipboard.
+     */
+    private void copySummary() {
+        if (mSummary.isEmpty()) {
+            return;
+        }
+        ClipboardManager cm =
+                (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+        if (cm != null) {
+            cm.setPrimaryClip(ClipData.newPlainText("Zoriv", mSummary));
+            Toast.makeText(this, R.string.zoriv_total_copied,
+                    Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    /**
+     * Share the current analysis summary through the Android share sheet.
+     */
+    private void shareSummary() {
+        if (mSummary.isEmpty()) {
+            return;
+        }
+        Intent send = new Intent(Intent.ACTION_SEND);
+        send.setType("text/plain");
+        send.putExtra(Intent.EXTRA_TEXT, mSummary);
+        startActivity(Intent.createChooser(send,
+                getString(R.string.zoriv_total_share)));
     }
 
     /**
@@ -250,6 +304,12 @@ public class ZorivApply extends BasicActivity {
                             : R.string.zoriv_apply_compare_diff);
                     mCompare.setTextColor(same ? 0xFF00ABA9 : 0xFFD80073);
                     mCompare.setVisibility(View.VISIBLE);
+                    mSummary = mFileSummary
+                            + "\nTarjeta → Zona: " + cardZone
+                            + " · Viajes: " + cardTrips + "\n"
+                            + getString(same
+                            ? R.string.zoriv_apply_compare_same
+                            : R.string.zoriv_apply_compare_diff);
                     mStatus.setText(R.string.zoriv_apply_waiting);
                 });
             } catch (Exception e) {
