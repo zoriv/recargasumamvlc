@@ -32,6 +32,7 @@ import android.os.Vibrator;
 import android.util.Log;
 import android.util.SparseArray;
 import android.view.View;
+import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -90,6 +91,8 @@ public class ZorivApply extends BasicActivity {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_zoriv_apply);
+        // Keep the screen on while analysing / comparing cards.
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         mStatus = findViewById(R.id.textViewZorivApplyStatus);
         mFileName = findViewById(R.id.textViewZorivApplyFile);
         mFileResult = findViewById(R.id.textViewZorivApplyFileResult);
