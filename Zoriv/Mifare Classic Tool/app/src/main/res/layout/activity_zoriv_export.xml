@@ -132,4 +132,17 @@
 
     </ScrollView>
 
+    <TextView
+        android:id="@+id/textViewZorivExportVersion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="12dp"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:textSize="10sp"
+        android:textAllCaps="true"
+        android:letterSpacing="0.15"
+        android:textColor="#6E6E6E" />
+
 </LinearLayout>

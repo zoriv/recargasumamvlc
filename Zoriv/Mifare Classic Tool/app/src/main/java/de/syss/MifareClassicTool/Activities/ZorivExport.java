@@ -99,6 +99,7 @@ public class ZorivExport extends BasicActivity {
         mShare.setOnClickListener(v -> shareDump());
         mCopy.setOnClickListener(v -> copyDump());
         mSave.setOnClickListener(v -> saveDump());
+        showVersion();
         handleTagIntent(getIntent());
     }
 
@@ -291,6 +292,19 @@ public class ZorivExport extends BasicActivity {
         } catch (NumberFormatException e) {
             return -1;
         }
+    }
+
+    /**
+     * Show the app version in the footer (best effort).
+     */
+    private void showVersion() {
+        TextView version = findViewById(R.id.textViewZorivExportVersion);
+        if (version == null) {
+            return;
+        }
+        String name = appVersion();
+        version.setText(name != null
+                ? getString(R.string.zoriv_total_version, name) : "");
     }
 
     /**
