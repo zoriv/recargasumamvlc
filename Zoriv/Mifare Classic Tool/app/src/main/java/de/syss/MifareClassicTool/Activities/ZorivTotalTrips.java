@@ -321,6 +321,7 @@ public class ZorivTotalTrips extends BasicActivity {
                 }
                 final int remaining = remainingTrips(rawDump);
                 final int registered = countTripRecords(rawDump);
+                final int sectorsRead = rawDump.size();
                 final String zone = zoneLabel(rawDump);
                 final String raw = buildRawReport(rawDump);
                 final String uidStr = (uid != null)
@@ -348,7 +349,9 @@ public class ZorivTotalTrips extends BasicActivity {
                     findViewById(R.id.containerZorivTotalInfo)
                             .setVisibility(View.VISIBLE);
                     mRegistered.setText(getString(
-                            R.string.zoriv_total_registered, registered));
+                            R.string.zoriv_total_registered, registered)
+                            + " · " + getString(
+                            R.string.zoriv_apply_sectors, sectorsRead));
                     mUid.setText(getString(R.string.zoriv_total_uid, uidStr));
                     mUidValue = uidStr;
                     mTime.setText(getString(R.string.zoriv_total_time, readTime));
@@ -362,6 +365,7 @@ public class ZorivTotalTrips extends BasicActivity {
                             + "Viajes restantes: "
                             + (remaining >= 0 ? remaining : "?") + "\n"
                             + "Registrados: " + registered + "\n"
+                            + "Sectores: " + sectorsRead + "\n"
                             + "Zona: " + zone + "\n"
                             + "UID: " + uidStr + "\n"
                             + "Leído: " + readTime;
