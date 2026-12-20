@@ -86,6 +86,7 @@ public class ZorivExport extends BasicActivity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         mStatus = findViewById(R.id.textViewZorivExportStatus);
         mHeader = findViewById(R.id.textViewZorivExportHeader);
+        mHeader.setOnLongClickListener(v -> copyHeader());
         mDump = findViewById(R.id.textViewZorivExportDump);
         mProgress = findViewById(R.id.progressZorivExport);
         mShare = findViewById(R.id.buttonZorivExportShare);
@@ -442,6 +443,26 @@ public class ZorivExport extends BasicActivity {
         send.putExtra(Intent.EXTRA_TEXT, mDumpText);
         startActivity(Intent.createChooser(send,
                 getString(R.string.zoriv_export_share)));
+    }
+
+    /**
+     * Copy the header (UID, sectors, trips) to the clipboard (long-press).
+     * @return true when something was copied.
+     */
+    private boolean copyHeader() {
+        CharSequence header = mHeader.getText();
+        if (header == null || header.length() == 0) {
+            return false;
+        }
+        ClipboardManager cm =
+                (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+        if (cm == null) {
+            return false;
+        }
+        cm.setPrimaryClip(ClipData.newPlainText("Zoriv cabecera", header));
+        Toast.makeText(this, R.string.zoriv_export_copied,
+                Toast.LENGTH_SHORT).show();
+        return true;
     }
 
     /**
