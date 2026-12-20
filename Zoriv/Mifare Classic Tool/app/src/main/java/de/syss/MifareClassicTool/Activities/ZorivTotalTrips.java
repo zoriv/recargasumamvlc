@@ -253,6 +253,14 @@ public class ZorivTotalTrips extends BasicActivity {
     }
 
     /**
+     * Open the read-only "Analizar" screen to inspect a saved dump file.
+     * @param view The button that triggered the method.
+     */
+    public void onOpenAnalyze(View view) {
+        startActivity(new Intent(this, ZorivApply.class));
+    }
+
+    /**
      * Foreground dispatch delivers the tag here when this instance is reused.
      */
     @Override

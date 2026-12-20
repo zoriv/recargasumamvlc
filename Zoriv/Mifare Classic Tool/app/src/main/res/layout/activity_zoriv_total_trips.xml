@@ -171,6 +171,19 @@
 
         </LinearLayout>
 
+        <Button
+            android:id="@+id/buttonZorivTotalAnalyze"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:background="@drawable/zoriv_metro_panel"
+            android:textColor="#FFFFFF"
+            android:textAllCaps="true"
+            android:onClick="onOpenAnalyze"
+            android:text="@string/zoriv_total_open_analyze" />
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
