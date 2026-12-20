@@ -1,5 +1,12 @@
 Changelog of MifareClassicTool (MCT):
 
+Zoriv 2.6 (fork SUMA / Metrovalencia):
+ * Número total: copiar los datos en bruto con una pulsación larga,
+   mostrar el número de sectores leídos y acceso rápido a la pantalla
+   Analizar.
+ * Datos/Exportar: copiar la cabecera con una pulsación larga y pie
+   con la versión de la app.
+
 Zoriv 2.5 (fork SUMA / Metrovalencia):
  * Analizar: mantiene la pantalla encendida, recuerda el último
    archivo analizado al reabrir, botón "Limpiar" para reiniciar,
