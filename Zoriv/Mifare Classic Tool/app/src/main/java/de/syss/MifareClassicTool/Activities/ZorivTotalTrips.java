@@ -114,6 +114,7 @@ public class ZorivTotalTrips extends BasicActivity {
         mUid.setOnLongClickListener(v -> copyUid());
         mTime = findViewById(R.id.textViewZorivTotalTime);
         mRaw = findViewById(R.id.textViewZorivTotalRaw);
+        mRaw.setOnLongClickListener(v -> copyRaw());
         mCopy = findViewById(R.id.buttonZorivTotalCopy);
         mCopy.setOnClickListener(v -> copySummary());
         mShare = findViewById(R.id.buttonZorivTotalShare);
@@ -196,6 +197,26 @@ public class ZorivTotalTrips extends BasicActivity {
         }
         cm.setPrimaryClip(ClipData.newPlainText("Zoriv UID", mUidValue));
         Toast.makeText(this, R.string.zoriv_total_uid_copied,
+                Toast.LENGTH_SHORT).show();
+        return true;
+    }
+
+    /**
+     * Copy the raw card data to the clipboard (long-press on the data panel).
+     * @return true when something was copied.
+     */
+    private boolean copyRaw() {
+        CharSequence raw = mRaw.getText();
+        if (raw == null || raw.length() == 0) {
+            return false;
+        }
+        ClipboardManager cm =
+                (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+        if (cm == null) {
+            return false;
+        }
+        cm.setPrimaryClip(ClipData.newPlainText("Zoriv datos", raw));
+        Toast.makeText(this, R.string.zoriv_total_copied,
                 Toast.LENGTH_SHORT).show();
         return true;
     }
