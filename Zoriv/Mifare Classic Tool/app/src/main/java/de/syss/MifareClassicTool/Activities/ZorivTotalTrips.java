@@ -261,6 +261,14 @@ public class ZorivTotalTrips extends BasicActivity {
     }
 
     /**
+     * Open the "Datos / Exportar" screen to dump the full card.
+     * @param view The button that triggered the method.
+     */
+    public void onOpenExport(View view) {
+        startActivity(new Intent(this, ZorivExport.class));
+    }
+
+    /**
      * Clear the screen back to the "hold a card" waiting state.
      * @param view The button that triggered the method.
      */
