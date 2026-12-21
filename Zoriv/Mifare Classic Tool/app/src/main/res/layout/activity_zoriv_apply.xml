@@ -74,6 +74,19 @@
             android:onClick="onClear"
             android:text="@string/zoriv_apply_clear" />
 
+        <Button
+            android:id="@+id/buttonZorivApplyOpenTotal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:background="@drawable/zoriv_metro_panel"
+            android:textColor="#FFFFFF"
+            android:textAllCaps="true"
+            android:onClick="onOpenTotal"
+            android:text="@string/zoriv_apply_open_total" />
+
         <TextView
             android:id="@+id/textViewZorivApplyFile"
             android:layout_width="match_parent"

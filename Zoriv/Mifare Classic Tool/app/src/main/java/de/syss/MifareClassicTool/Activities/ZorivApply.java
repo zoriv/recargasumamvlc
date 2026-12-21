@@ -150,6 +150,14 @@ public class ZorivApply extends BasicActivity {
     }
 
     /**
+     * Open the "Número total" screen to read a live card.
+     * @param view The button that triggered the method.
+     */
+    public void onOpenTotal(View view) {
+        startActivity(new Intent(this, ZorivTotalTrips.class));
+    }
+
+    /**
      * Clear the screen: forget the chosen file and any card comparison.
      * @param view The button that triggered the method.
      */
