@@ -1,5 +1,12 @@
 Changelog of MifareClassicTool (MCT):
 
+Zoriv 2.7 (fork SUMA / Metrovalencia):
+ * Navegación directa entre las pantallas de Zoriv: Número total abre
+   Analizar y Datos/Exportar; Datos/Exportar abre Analizar; y Analizar
+   abre Número total para leer una tarjeta.
+ * Botón "Limpiar" para reiniciar las pantallas de Número total y
+   Datos/Exportar.
+
 Zoriv 2.6 (fork SUMA / Metrovalencia):
  * Número total: copiar los datos en bruto con una pulsación larga,
    mostrar el número de sectores leídos y acceso rápido a la pantalla
