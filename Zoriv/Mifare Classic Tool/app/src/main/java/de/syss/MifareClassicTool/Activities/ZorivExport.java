@@ -110,6 +110,24 @@ public class ZorivExport extends BasicActivity {
     }
 
     /**
+     * Clear the screen back to the "hold a card" waiting state.
+     * @param view The button that triggered the method.
+     */
+    public void onClear(View view) {
+        mProgress.setVisibility(View.GONE);
+        mHeader.setText("");
+        mHeader.setVisibility(View.GONE);
+        mDump.setText("");
+        mDumpText = "";
+        mMctLines = null;
+        mUidStr = "unknown";
+        mShare.setEnabled(false);
+        mCopy.setEnabled(false);
+        mSave.setEnabled(false);
+        mStatus.setText(R.string.zoriv_export_waiting);
+    }
+
+    /**
      * If the intent carries an NFC tag, read it automatically.
      * @param intent The intent to inspect.
      */
