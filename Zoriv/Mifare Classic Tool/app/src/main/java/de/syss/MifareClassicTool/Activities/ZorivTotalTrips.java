@@ -261,6 +261,29 @@ public class ZorivTotalTrips extends BasicActivity {
     }
 
     /**
+     * Clear the screen back to the "hold a card" waiting state.
+     * @param view The button that triggered the method.
+     */
+    public void onClear(View view) {
+        mProgress.setVisibility(View.GONE);
+        mTotal.setText("—");
+        mTotal.setTextColor(0xFFFFFFFF);
+        mLabel.setText(R.string.zoriv_total_label);
+        mZone.setText("");
+        mZone.setVisibility(View.GONE);
+        findViewById(R.id.containerZorivTotalInfo).setVisibility(View.GONE);
+        mRegistered.setText("");
+        mUid.setText("");
+        mUidValue = "";
+        mTime.setText("");
+        mRaw.setText("");
+        mSummary = "";
+        mCopy.setEnabled(false);
+        mShare.setEnabled(false);
+        mStatus.setText(R.string.zoriv_total_waiting);
+    }
+
+    /**
      * Foreground dispatch delivers the tag here when this instance is reused.
      */
     @Override

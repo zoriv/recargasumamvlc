@@ -362,6 +362,11 @@
     <string name="zoriv_apply_sectors">%1$d sectores</string>
     <string name="zoriv_apply_clear">Limpiar</string>
     <string name="zoriv_total_open_analyze">Analizar un archivo</string>
+    <string name="zoriv_total_clear">Limpiar</string>
+    <string name="zoriv_total_open_export">Datos / Exportar</string>
+    <string name="zoriv_export_clear">Limpiar</string>
+    <string name="zoriv_export_open_analyze">Analizar un archivo</string>
+    <string name="zoriv_apply_open_total">Leer una tarjeta</string>
     <string name="zoriv_apply_not_suma">El archivo no parece una tarjeta SUMA.</string>
     <!-- Zoriv (2026-12-03): sector picker in Read Tag. -->
     <string name="read_sector_dialog_title">Sectores de la tarjeta</string>
