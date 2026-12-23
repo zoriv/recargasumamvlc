@@ -11,8 +11,8 @@ android {
         applicationId "com.zoriv.app"
         minSdk 19
         targetSdk 35
-        versionCode 87
-        versionName "2.7-zoriv (MCT 4.3.1)"
+        versionCode 88
+        versionName "2.8-zoriv (MCT 4.3.1)"
     }
 
     androidResources {

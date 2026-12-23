@@ -1,5 +1,12 @@
 Changelog of MifareClassicTool (MCT):
 
+Zoriv 2.8 (fork SUMA / Metrovalencia):
+ * Pulido visual: nuevo estilo de botón secundario (plano con borde
+   sutil) para la navegación, los accesos a otras pantallas y el botón
+   Limpiar ahora van agrupados en una fila "Ir a" en lugar de botones
+   grandes apilados, y los paneles de datos en bruto se leen mejor
+   (más interlineado y texto algo mayor).
+
 Zoriv 2.7 (fork SUMA / Metrovalencia):
  * Navegación directa entre las pantallas de Zoriv: Número total abre
    Analizar y Datos/Exportar; Datos/Exportar abre Analizar; y Analizar
