@@ -258,8 +258,10 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:fontFamily="monospace"
-                android:textSize="12sp"
-                android:textColor="#CCCCCC" />
+                android:textSize="13sp"
+                android:lineSpacingExtra="3dp"
+                android:textColor="#CCCCCC"
+                android:textIsSelectable="true" />
 
         </LinearLayout>
 

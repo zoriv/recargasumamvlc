@@ -173,7 +173,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:fontFamily="monospace"
-            android:textSize="12sp"
+            android:textSize="13sp"
+            android:lineSpacingExtra="3dp"
             android:textColor="#CCCCCC"
             android:textIsSelectable="true" />
 
