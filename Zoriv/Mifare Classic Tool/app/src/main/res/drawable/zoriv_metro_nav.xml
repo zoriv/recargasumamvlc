@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Zoriv (2026-12-23): secondary / navigation button - flat, subtle border. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#2A2A2A" />
+            <stroke android:width="1dp" android:color="#3A3A3A" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#1C1C1C" />
+            <stroke android:width="1dp" android:color="#2E2E2E" />
+        </shape>
+    </item>
+</selector>
