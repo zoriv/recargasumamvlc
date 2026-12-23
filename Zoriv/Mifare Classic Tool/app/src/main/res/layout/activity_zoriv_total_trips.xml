@@ -171,42 +171,64 @@
 
         </LinearLayout>
 
-        <Button
-            android:id="@+id/buttonZorivTotalAnalyze"
-            android:layout_width="match_parent"
+        <TextView
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="18dp"
             android:layout_marginStart="20dp"
-            android:layout_marginEnd="20dp"
-            android:background="@drawable/zoriv_metro_panel"
-            android:textColor="#FFFFFF"
+            android:textSize="11sp"
             android:textAllCaps="true"
-            android:onClick="onOpenAnalyze"
-            android:text="@string/zoriv_total_open_analyze" />
+            android:letterSpacing="0.14"
+            android:textColor="#6E6E6E"
+            android:text="@string/zoriv_nav_title" />
 
-        <Button
-            android:id="@+id/buttonZorivTotalExport"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:layout_marginStart="20dp"
-            android:layout_marginEnd="20dp"
-            android:background="@drawable/zoriv_metro_panel"
-            android:textColor="#FFFFFF"
-            android:textAllCaps="true"
-            android:onClick="onOpenExport"
-            android:text="@string/zoriv_total_open_export" />
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/buttonZorivTotalAnalyze"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.5"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/zoriv_metro_nav"
+                android:textColor="#D6D6D6"
+                android:textSize="13sp"
+                android:textAllCaps="false"
+                android:onClick="onOpenAnalyze"
+                android:text="@string/action_zoriv_apply" />
+
+            <Button
+                android:id="@+id/buttonZorivTotalExport"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.5"
+                android:layout_marginStart="4dp"
+                android:background="@drawable/zoriv_metro_nav"
+                android:textColor="#D6D6D6"
+                android:textSize="13sp"
+                android:textAllCaps="false"
+                android:onClick="onOpenExport"
+                android:text="@string/action_zoriv_export" />
+
+        </LinearLayout>
 
         <Button
             android:id="@+id/buttonZorivTotalClear"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="6dp"
             android:layout_marginStart="20dp"
             android:layout_marginEnd="20dp"
-            android:background="@drawable/zoriv_metro_panel"
-            android:textColor="#FFFFFF"
-            android:textAllCaps="true"
+            android:background="@drawable/zoriv_metro_nav"
+            android:textColor="#9E9E9E"
+            android:textSize="13sp"
+            android:textAllCaps="false"
             android:onClick="onClear"
             android:text="@string/zoriv_total_clear" />
 
