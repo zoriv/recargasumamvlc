@@ -7,7 +7,7 @@ Metrovalencia · Zona AB · Android
 ![Android](https://img.shields.io/badge/Android-111111?style=flat-square&logo=android&logoColor=white)
 ![Estado](https://img.shields.io/badge/En_desarrollo-111111?style=flat-square)
 ![Zona](https://img.shields.io/badge/Zona_AB-111111?style=flat-square)
-![Versión](https://img.shields.io/badge/v1.8--zoriv-111111?style=flat-square)
+![Versión](https://img.shields.io/badge/v2.8--zoriv-111111?style=flat-square)
 
 [Interfaz](#interfaz) · [Tutorial](#tutorial) · [Anexo](#anexo)
 
@@ -23,13 +23,14 @@ Metrovalencia · Zona AB · Android
 
 **Zoriv** lee tarjetas SUMA de Metrovalencia por NFC y muestra, de un vistazo,
 los **viajes restantes** y la **zona** de la tarjeta. Sin pantallas de claves:
-acerca la tarjeta y listo. Interfaz oscura, tarjetas redondeadas y acentos
-en blanco.
+acerca la tarjeta y listo. Interfaz **estilo Metro**: mosaicos planos de
+color, texto claro y navegación directa entre pantallas.
 
-- **Número total** — viajes restantes, zona, UID y hora de lectura.
-- **Datos / Exportar** — volcado completo de la tarjeta, copiar, compartir o guardar.
+- **Número total** — viajes restantes, zona, registros, nº de sectores, UID y hora.
+- **Datos / Exportar** — volcado completo de la tarjeta: copiar, compartir o guardar como `.mct`.
+- **Analizar** — abre un volcado `.mct` guardado (solo lectura) y lo compara con la tarjeta.
 
-<sub>Aplicación actualmente en desarrollo.</sub>
+<sub>Herramienta de lectura y consulta. Aplicación en desarrollo.</sub>
 
 </div>
 
@@ -41,13 +42,14 @@ en blanco.
 <summary><b>Tutorial Visual</b></summary>
 
 <!-- Documentación autorizada -->
-# guia_suma
-Renovar viajes suma metro valencia zona AB - Versión Android
+# Guía SUMA — versión Android
 
-<h3>Anexo</h3>
+Cómo **leer y consultar** tu tarjeta SUMA de Metrovalencia (zona AB) con la app.
+
+<h3>Anexo · Claves de lectura</h3>
 
 <p>
-Texto para claves: <br>
+Claves necesarias para que la app pueda <b>leer</b> los sectores SUMA: <br>
 
 
 9B2C3E00B561<br>
@@ -71,13 +73,6 @@ AE381EA0811B<br>
 120A7837BB5D<br>
 86CCAAE576A2
 
-</p>
-
-[Archivo para suma ab con 10 viajes](claves/sumaab2_10.mct)(mejor usar con suma de cartón)
-
-
-<p>
-Puedes usar otros archivos bajo tu propio riesgo <br>
 </p>
 
 <p align="center">
