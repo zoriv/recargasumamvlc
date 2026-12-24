@@ -129,10 +129,9 @@ public class MainMenu extends AppCompatActivity {
             ab.setElevation(0);
         }
 
-        // Show App version and footer.
+        // Show App version and footer (Zoriv branding).
         TextView tv = findViewById(R.id.textViewMainFooter);
-        tv.setText(getString(R.string.app_version)
-                + ": " + Common.getVersionCode());
+        tv.setText("Zoriv · " + Common.getVersionCode());
 
         // Add the context menu to the tools button.
         Button tools = findViewById(R.id.buttonMainTools);
