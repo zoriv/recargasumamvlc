@@ -1,5 +1,11 @@
 Changelog of MifareClassicTool (MCT):
 
+Zoriv 2.9 (fork SUMA / Metrovalencia):
+ * El pie del menú principal muestra la marca "Zoriv" junto a la
+   versión.
+ * README actualizado a la interfaz Metro y a las pantallas actuales
+   (Número total, Datos/Exportar y Analizar).
+
 Zoriv 2.8 (fork SUMA / Metrovalencia):
  * Pulido visual: nuevo estilo de botón secundario (plano con borde
    sutil) para la navegación, los accesos a otras pantallas y el botón
